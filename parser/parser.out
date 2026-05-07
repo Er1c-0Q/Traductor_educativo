@@ -1,0 +1,3243 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Unused terminals:
+
+    CONTINUAR
+    ROMPER
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> INICIO instructions FIN
+Rule 2     instructions -> instruction
+Rule 3     instructions -> instructions instruction
+Rule 4     instruction -> declaration
+Rule 5     instruction -> assignment
+Rule 6     instruction -> print_stmt
+Rule 7     instruction -> read_stmt
+Rule 8     instruction -> if_stmt
+Rule 9     instruction -> while_stmt
+Rule 10    instruction -> for_stmt
+Rule 11    instruction -> function_stmt
+Rule 12    instruction -> return_stmt
+Rule 13    instruction -> call_stmt
+Rule 14    declaration -> type ID IGUAL expression
+Rule 15    type -> TIPO_ENTERO
+Rule 16    type -> TIPO_DECIMAL
+Rule 17    type -> TIPO_TEXTO
+Rule 18    assignment -> ID IGUAL expression
+Rule 19    print_stmt -> MOSTRAR expression
+Rule 20    read_stmt -> LEER ID
+Rule 21    if_stmt -> SI expression ENTONCES instructions FIN
+Rule 22    if_stmt -> SI expression ENTONCES instructions SINO instructions FIN
+Rule 23    while_stmt -> MIENTRAS expression HACER instructions FIN
+Rule 24    for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN
+Rule 25    function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN
+Rule 26    params -> ID
+Rule 27    params -> params COMA ID
+Rule 28    params -> empty
+Rule 29    return_stmt -> RETORNAR expression
+Rule 30    call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER
+Rule 31    args -> expression
+Rule 32    args -> args COMA expression
+Rule 33    args -> empty
+Rule 34    expression -> expression MAS expression
+Rule 35    expression -> expression MENOS expression
+Rule 36    expression -> expression POR expression
+Rule 37    expression -> expression DIV expression
+Rule 38    expression -> expression MAYOR expression
+Rule 39    expression -> expression MENOR expression
+Rule 40    expression -> expression MAYOR_IGUAL expression
+Rule 41    expression -> expression MENOR_IGUAL expression
+Rule 42    expression -> expression IGUAL_IGUAL expression
+Rule 43    expression -> expression DISTINTO expression
+Rule 44    expression -> PAREN_IZQ expression PAREN_DER
+Rule 45    expression -> NUM_ENTERO
+Rule 46    expression -> NUM_DECIMAL
+Rule 47    expression -> CADENA
+Rule 48    expression -> ID
+Rule 49    expression -> call_stmt
+Rule 50    empty -> <empty>
+
+Terminals, with rules where they appear
+
+CADENA               : 47
+COMA                 : 27 32
+CONTINUAR            : 
+DISTINTO             : 43
+DIV                  : 37
+ENTONCES             : 21 22
+FIN                  : 1 21 22 23 24 25
+FUNCION              : 25
+HACER                : 23 24
+HASTA                : 24
+ID                   : 14 18 20 24 25 26 27 30 48
+IGUAL                : 14 18 24
+IGUAL_IGUAL          : 42
+INICIO               : 1
+LEER                 : 20
+LLAMAR               : 30
+MAS                  : 34
+MAYOR                : 38
+MAYOR_IGUAL          : 40
+MENOR                : 39
+MENOR_IGUAL          : 41
+MENOS                : 35
+MIENTRAS             : 23
+MOSTRAR              : 19
+NUM_DECIMAL          : 46
+NUM_ENTERO           : 45
+PARA                 : 24
+PAREN_DER            : 25 30 44
+PAREN_IZQ            : 25 30 44
+PASO                 : 24
+POR                  : 36
+RETORNAR             : 29
+ROMPER               : 
+SI                   : 21 22
+SINO                 : 22
+TIPO_DECIMAL         : 16
+TIPO_ENTERO          : 15
+TIPO_TEXTO           : 17
+error                : 
+
+Nonterminals, with rules where they appear
+
+args                 : 30 32
+assignment           : 5
+call_stmt            : 13 49
+declaration          : 4
+empty                : 28 33
+expression           : 14 18 19 21 22 23 24 24 24 29 31 32 34 34 35 35 36 36 37 37 38 38 39 39 40 40 41 41 42 42 43 43 44
+for_stmt             : 10
+function_stmt        : 11
+if_stmt              : 8
+instruction          : 2 3
+instructions         : 1 3 21 22 22 23 24 25
+params               : 25 27
+print_stmt           : 6
+program              : 0
+read_stmt            : 7
+return_stmt          : 12
+type                 : 14
+while_stmt           : 9
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . INICIO instructions FIN
+
+    INICIO          shift and go to state 2
+
+    program                        shift and go to state 1
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> INICIO . instructions FIN
+    (2) instructions -> . instruction
+    (3) instructions -> . instructions instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignment
+    (6) instruction -> . print_stmt
+    (7) instruction -> . read_stmt
+    (8) instruction -> . if_stmt
+    (9) instruction -> . while_stmt
+    (10) instruction -> . for_stmt
+    (11) instruction -> . function_stmt
+    (12) instruction -> . return_stmt
+    (13) instruction -> . call_stmt
+    (14) declaration -> . type ID IGUAL expression
+    (18) assignment -> . ID IGUAL expression
+    (19) print_stmt -> . MOSTRAR expression
+    (20) read_stmt -> . LEER ID
+    (21) if_stmt -> . SI expression ENTONCES instructions FIN
+    (22) if_stmt -> . SI expression ENTONCES instructions SINO instructions FIN
+    (23) while_stmt -> . MIENTRAS expression HACER instructions FIN
+    (24) for_stmt -> . PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN
+    (25) function_stmt -> . FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN
+    (29) return_stmt -> . RETORNAR expression
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+    (15) type -> . TIPO_ENTERO
+    (16) type -> . TIPO_DECIMAL
+    (17) type -> . TIPO_TEXTO
+
+    ID              shift and go to state 16
+    MOSTRAR         shift and go to state 17
+    LEER            shift and go to state 18
+    SI              shift and go to state 19
+    MIENTRAS        shift and go to state 20
+    PARA            shift and go to state 21
+    FUNCION         shift and go to state 22
+    RETORNAR        shift and go to state 23
+    LLAMAR          shift and go to state 24
+    TIPO_ENTERO     shift and go to state 25
+    TIPO_DECIMAL    shift and go to state 26
+    TIPO_TEXTO      shift and go to state 27
+
+    instructions                   shift and go to state 3
+    instruction                    shift and go to state 4
+    declaration                    shift and go to state 5
+    assignment                     shift and go to state 6
+    print_stmt                     shift and go to state 7
+    read_stmt                      shift and go to state 8
+    if_stmt                        shift and go to state 9
+    while_stmt                     shift and go to state 10
+    for_stmt                       shift and go to state 11
+    function_stmt                  shift and go to state 12
+    return_stmt                    shift and go to state 13
+    call_stmt                      shift and go to state 14
+    type                           shift and go to state 15
+
+state 3
+
+    (1) program -> INICIO instructions . FIN
+    (3) instructions -> instructions . instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignment
+    (6) instruction -> . print_stmt
+    (7) instruction -> . read_stmt
+    (8) instruction -> . if_stmt
+    (9) instruction -> . while_stmt
+    (10) instruction -> . for_stmt
+    (11) instruction -> . function_stmt
+    (12) instruction -> . return_stmt
+    (13) instruction -> . call_stmt
+    (14) declaration -> . type ID IGUAL expression
+    (18) assignment -> . ID IGUAL expression
+    (19) print_stmt -> . MOSTRAR expression
+    (20) read_stmt -> . LEER ID
+    (21) if_stmt -> . SI expression ENTONCES instructions FIN
+    (22) if_stmt -> . SI expression ENTONCES instructions SINO instructions FIN
+    (23) while_stmt -> . MIENTRAS expression HACER instructions FIN
+    (24) for_stmt -> . PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN
+    (25) function_stmt -> . FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN
+    (29) return_stmt -> . RETORNAR expression
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+    (15) type -> . TIPO_ENTERO
+    (16) type -> . TIPO_DECIMAL
+    (17) type -> . TIPO_TEXTO
+
+    FIN             shift and go to state 28
+    ID              shift and go to state 16
+    MOSTRAR         shift and go to state 17
+    LEER            shift and go to state 18
+    SI              shift and go to state 19
+    MIENTRAS        shift and go to state 20
+    PARA            shift and go to state 21
+    FUNCION         shift and go to state 22
+    RETORNAR        shift and go to state 23
+    LLAMAR          shift and go to state 24
+    TIPO_ENTERO     shift and go to state 25
+    TIPO_DECIMAL    shift and go to state 26
+    TIPO_TEXTO      shift and go to state 27
+
+    instruction                    shift and go to state 29
+    declaration                    shift and go to state 5
+    assignment                     shift and go to state 6
+    print_stmt                     shift and go to state 7
+    read_stmt                      shift and go to state 8
+    if_stmt                        shift and go to state 9
+    while_stmt                     shift and go to state 10
+    for_stmt                       shift and go to state 11
+    function_stmt                  shift and go to state 12
+    return_stmt                    shift and go to state 13
+    call_stmt                      shift and go to state 14
+    type                           shift and go to state 15
+
+state 4
+
+    (2) instructions -> instruction .
+
+    FIN             reduce using rule 2 (instructions -> instruction .)
+    ID              reduce using rule 2 (instructions -> instruction .)
+    MOSTRAR         reduce using rule 2 (instructions -> instruction .)
+    LEER            reduce using rule 2 (instructions -> instruction .)
+    SI              reduce using rule 2 (instructions -> instruction .)
+    MIENTRAS        reduce using rule 2 (instructions -> instruction .)
+    PARA            reduce using rule 2 (instructions -> instruction .)
+    FUNCION         reduce using rule 2 (instructions -> instruction .)
+    RETORNAR        reduce using rule 2 (instructions -> instruction .)
+    LLAMAR          reduce using rule 2 (instructions -> instruction .)
+    TIPO_ENTERO     reduce using rule 2 (instructions -> instruction .)
+    TIPO_DECIMAL    reduce using rule 2 (instructions -> instruction .)
+    TIPO_TEXTO      reduce using rule 2 (instructions -> instruction .)
+    SINO            reduce using rule 2 (instructions -> instruction .)
+
+
+state 5
+
+    (4) instruction -> declaration .
+
+    FIN             reduce using rule 4 (instruction -> declaration .)
+    ID              reduce using rule 4 (instruction -> declaration .)
+    MOSTRAR         reduce using rule 4 (instruction -> declaration .)
+    LEER            reduce using rule 4 (instruction -> declaration .)
+    SI              reduce using rule 4 (instruction -> declaration .)
+    MIENTRAS        reduce using rule 4 (instruction -> declaration .)
+    PARA            reduce using rule 4 (instruction -> declaration .)
+    FUNCION         reduce using rule 4 (instruction -> declaration .)
+    RETORNAR        reduce using rule 4 (instruction -> declaration .)
+    LLAMAR          reduce using rule 4 (instruction -> declaration .)
+    TIPO_ENTERO     reduce using rule 4 (instruction -> declaration .)
+    TIPO_DECIMAL    reduce using rule 4 (instruction -> declaration .)
+    TIPO_TEXTO      reduce using rule 4 (instruction -> declaration .)
+    SINO            reduce using rule 4 (instruction -> declaration .)
+
+
+state 6
+
+    (5) instruction -> assignment .
+
+    FIN             reduce using rule 5 (instruction -> assignment .)
+    ID              reduce using rule 5 (instruction -> assignment .)
+    MOSTRAR         reduce using rule 5 (instruction -> assignment .)
+    LEER            reduce using rule 5 (instruction -> assignment .)
+    SI              reduce using rule 5 (instruction -> assignment .)
+    MIENTRAS        reduce using rule 5 (instruction -> assignment .)
+    PARA            reduce using rule 5 (instruction -> assignment .)
+    FUNCION         reduce using rule 5 (instruction -> assignment .)
+    RETORNAR        reduce using rule 5 (instruction -> assignment .)
+    LLAMAR          reduce using rule 5 (instruction -> assignment .)
+    TIPO_ENTERO     reduce using rule 5 (instruction -> assignment .)
+    TIPO_DECIMAL    reduce using rule 5 (instruction -> assignment .)
+    TIPO_TEXTO      reduce using rule 5 (instruction -> assignment .)
+    SINO            reduce using rule 5 (instruction -> assignment .)
+
+
+state 7
+
+    (6) instruction -> print_stmt .
+
+    FIN             reduce using rule 6 (instruction -> print_stmt .)
+    ID              reduce using rule 6 (instruction -> print_stmt .)
+    MOSTRAR         reduce using rule 6 (instruction -> print_stmt .)
+    LEER            reduce using rule 6 (instruction -> print_stmt .)
+    SI              reduce using rule 6 (instruction -> print_stmt .)
+    MIENTRAS        reduce using rule 6 (instruction -> print_stmt .)
+    PARA            reduce using rule 6 (instruction -> print_stmt .)
+    FUNCION         reduce using rule 6 (instruction -> print_stmt .)
+    RETORNAR        reduce using rule 6 (instruction -> print_stmt .)
+    LLAMAR          reduce using rule 6 (instruction -> print_stmt .)
+    TIPO_ENTERO     reduce using rule 6 (instruction -> print_stmt .)
+    TIPO_DECIMAL    reduce using rule 6 (instruction -> print_stmt .)
+    TIPO_TEXTO      reduce using rule 6 (instruction -> print_stmt .)
+    SINO            reduce using rule 6 (instruction -> print_stmt .)
+
+
+state 8
+
+    (7) instruction -> read_stmt .
+
+    FIN             reduce using rule 7 (instruction -> read_stmt .)
+    ID              reduce using rule 7 (instruction -> read_stmt .)
+    MOSTRAR         reduce using rule 7 (instruction -> read_stmt .)
+    LEER            reduce using rule 7 (instruction -> read_stmt .)
+    SI              reduce using rule 7 (instruction -> read_stmt .)
+    MIENTRAS        reduce using rule 7 (instruction -> read_stmt .)
+    PARA            reduce using rule 7 (instruction -> read_stmt .)
+    FUNCION         reduce using rule 7 (instruction -> read_stmt .)
+    RETORNAR        reduce using rule 7 (instruction -> read_stmt .)
+    LLAMAR          reduce using rule 7 (instruction -> read_stmt .)
+    TIPO_ENTERO     reduce using rule 7 (instruction -> read_stmt .)
+    TIPO_DECIMAL    reduce using rule 7 (instruction -> read_stmt .)
+    TIPO_TEXTO      reduce using rule 7 (instruction -> read_stmt .)
+    SINO            reduce using rule 7 (instruction -> read_stmt .)
+
+
+state 9
+
+    (8) instruction -> if_stmt .
+
+    FIN             reduce using rule 8 (instruction -> if_stmt .)
+    ID              reduce using rule 8 (instruction -> if_stmt .)
+    MOSTRAR         reduce using rule 8 (instruction -> if_stmt .)
+    LEER            reduce using rule 8 (instruction -> if_stmt .)
+    SI              reduce using rule 8 (instruction -> if_stmt .)
+    MIENTRAS        reduce using rule 8 (instruction -> if_stmt .)
+    PARA            reduce using rule 8 (instruction -> if_stmt .)
+    FUNCION         reduce using rule 8 (instruction -> if_stmt .)
+    RETORNAR        reduce using rule 8 (instruction -> if_stmt .)
+    LLAMAR          reduce using rule 8 (instruction -> if_stmt .)
+    TIPO_ENTERO     reduce using rule 8 (instruction -> if_stmt .)
+    TIPO_DECIMAL    reduce using rule 8 (instruction -> if_stmt .)
+    TIPO_TEXTO      reduce using rule 8 (instruction -> if_stmt .)
+    SINO            reduce using rule 8 (instruction -> if_stmt .)
+
+
+state 10
+
+    (9) instruction -> while_stmt .
+
+    FIN             reduce using rule 9 (instruction -> while_stmt .)
+    ID              reduce using rule 9 (instruction -> while_stmt .)
+    MOSTRAR         reduce using rule 9 (instruction -> while_stmt .)
+    LEER            reduce using rule 9 (instruction -> while_stmt .)
+    SI              reduce using rule 9 (instruction -> while_stmt .)
+    MIENTRAS        reduce using rule 9 (instruction -> while_stmt .)
+    PARA            reduce using rule 9 (instruction -> while_stmt .)
+    FUNCION         reduce using rule 9 (instruction -> while_stmt .)
+    RETORNAR        reduce using rule 9 (instruction -> while_stmt .)
+    LLAMAR          reduce using rule 9 (instruction -> while_stmt .)
+    TIPO_ENTERO     reduce using rule 9 (instruction -> while_stmt .)
+    TIPO_DECIMAL    reduce using rule 9 (instruction -> while_stmt .)
+    TIPO_TEXTO      reduce using rule 9 (instruction -> while_stmt .)
+    SINO            reduce using rule 9 (instruction -> while_stmt .)
+
+
+state 11
+
+    (10) instruction -> for_stmt .
+
+    FIN             reduce using rule 10 (instruction -> for_stmt .)
+    ID              reduce using rule 10 (instruction -> for_stmt .)
+    MOSTRAR         reduce using rule 10 (instruction -> for_stmt .)
+    LEER            reduce using rule 10 (instruction -> for_stmt .)
+    SI              reduce using rule 10 (instruction -> for_stmt .)
+    MIENTRAS        reduce using rule 10 (instruction -> for_stmt .)
+    PARA            reduce using rule 10 (instruction -> for_stmt .)
+    FUNCION         reduce using rule 10 (instruction -> for_stmt .)
+    RETORNAR        reduce using rule 10 (instruction -> for_stmt .)
+    LLAMAR          reduce using rule 10 (instruction -> for_stmt .)
+    TIPO_ENTERO     reduce using rule 10 (instruction -> for_stmt .)
+    TIPO_DECIMAL    reduce using rule 10 (instruction -> for_stmt .)
+    TIPO_TEXTO      reduce using rule 10 (instruction -> for_stmt .)
+    SINO            reduce using rule 10 (instruction -> for_stmt .)
+
+
+state 12
+
+    (11) instruction -> function_stmt .
+
+    FIN             reduce using rule 11 (instruction -> function_stmt .)
+    ID              reduce using rule 11 (instruction -> function_stmt .)
+    MOSTRAR         reduce using rule 11 (instruction -> function_stmt .)
+    LEER            reduce using rule 11 (instruction -> function_stmt .)
+    SI              reduce using rule 11 (instruction -> function_stmt .)
+    MIENTRAS        reduce using rule 11 (instruction -> function_stmt .)
+    PARA            reduce using rule 11 (instruction -> function_stmt .)
+    FUNCION         reduce using rule 11 (instruction -> function_stmt .)
+    RETORNAR        reduce using rule 11 (instruction -> function_stmt .)
+    LLAMAR          reduce using rule 11 (instruction -> function_stmt .)
+    TIPO_ENTERO     reduce using rule 11 (instruction -> function_stmt .)
+    TIPO_DECIMAL    reduce using rule 11 (instruction -> function_stmt .)
+    TIPO_TEXTO      reduce using rule 11 (instruction -> function_stmt .)
+    SINO            reduce using rule 11 (instruction -> function_stmt .)
+
+
+state 13
+
+    (12) instruction -> return_stmt .
+
+    FIN             reduce using rule 12 (instruction -> return_stmt .)
+    ID              reduce using rule 12 (instruction -> return_stmt .)
+    MOSTRAR         reduce using rule 12 (instruction -> return_stmt .)
+    LEER            reduce using rule 12 (instruction -> return_stmt .)
+    SI              reduce using rule 12 (instruction -> return_stmt .)
+    MIENTRAS        reduce using rule 12 (instruction -> return_stmt .)
+    PARA            reduce using rule 12 (instruction -> return_stmt .)
+    FUNCION         reduce using rule 12 (instruction -> return_stmt .)
+    RETORNAR        reduce using rule 12 (instruction -> return_stmt .)
+    LLAMAR          reduce using rule 12 (instruction -> return_stmt .)
+    TIPO_ENTERO     reduce using rule 12 (instruction -> return_stmt .)
+    TIPO_DECIMAL    reduce using rule 12 (instruction -> return_stmt .)
+    TIPO_TEXTO      reduce using rule 12 (instruction -> return_stmt .)
+    SINO            reduce using rule 12 (instruction -> return_stmt .)
+
+
+state 14
+
+    (13) instruction -> call_stmt .
+
+    FIN             reduce using rule 13 (instruction -> call_stmt .)
+    ID              reduce using rule 13 (instruction -> call_stmt .)
+    MOSTRAR         reduce using rule 13 (instruction -> call_stmt .)
+    LEER            reduce using rule 13 (instruction -> call_stmt .)
+    SI              reduce using rule 13 (instruction -> call_stmt .)
+    MIENTRAS        reduce using rule 13 (instruction -> call_stmt .)
+    PARA            reduce using rule 13 (instruction -> call_stmt .)
+    FUNCION         reduce using rule 13 (instruction -> call_stmt .)
+    RETORNAR        reduce using rule 13 (instruction -> call_stmt .)
+    LLAMAR          reduce using rule 13 (instruction -> call_stmt .)
+    TIPO_ENTERO     reduce using rule 13 (instruction -> call_stmt .)
+    TIPO_DECIMAL    reduce using rule 13 (instruction -> call_stmt .)
+    TIPO_TEXTO      reduce using rule 13 (instruction -> call_stmt .)
+    SINO            reduce using rule 13 (instruction -> call_stmt .)
+
+
+state 15
+
+    (14) declaration -> type . ID IGUAL expression
+
+    ID              shift and go to state 30
+
+
+state 16
+
+    (18) assignment -> ID . IGUAL expression
+
+    IGUAL           shift and go to state 31
+
+
+state 17
+
+    (19) print_stmt -> MOSTRAR . expression
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 32
+    call_stmt                      shift and go to state 38
+
+state 18
+
+    (20) read_stmt -> LEER . ID
+
+    ID              shift and go to state 39
+
+
+state 19
+
+    (21) if_stmt -> SI . expression ENTONCES instructions FIN
+    (22) if_stmt -> SI . expression ENTONCES instructions SINO instructions FIN
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 40
+    call_stmt                      shift and go to state 38
+
+state 20
+
+    (23) while_stmt -> MIENTRAS . expression HACER instructions FIN
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 41
+    call_stmt                      shift and go to state 38
+
+state 21
+
+    (24) for_stmt -> PARA . ID IGUAL expression HASTA expression PASO expression HACER instructions FIN
+
+    ID              shift and go to state 42
+
+
+state 22
+
+    (25) function_stmt -> FUNCION . ID PAREN_IZQ params PAREN_DER instructions FIN
+
+    ID              shift and go to state 43
+
+
+state 23
+
+    (29) return_stmt -> RETORNAR . expression
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 44
+    call_stmt                      shift and go to state 38
+
+state 24
+
+    (30) call_stmt -> LLAMAR . ID PAREN_IZQ args PAREN_DER
+
+    ID              shift and go to state 45
+
+
+state 25
+
+    (15) type -> TIPO_ENTERO .
+
+    ID              reduce using rule 15 (type -> TIPO_ENTERO .)
+
+
+state 26
+
+    (16) type -> TIPO_DECIMAL .
+
+    ID              reduce using rule 16 (type -> TIPO_DECIMAL .)
+
+
+state 27
+
+    (17) type -> TIPO_TEXTO .
+
+    ID              reduce using rule 17 (type -> TIPO_TEXTO .)
+
+
+state 28
+
+    (1) program -> INICIO instructions FIN .
+
+    $end            reduce using rule 1 (program -> INICIO instructions FIN .)
+
+
+state 29
+
+    (3) instructions -> instructions instruction .
+
+    FIN             reduce using rule 3 (instructions -> instructions instruction .)
+    ID              reduce using rule 3 (instructions -> instructions instruction .)
+    MOSTRAR         reduce using rule 3 (instructions -> instructions instruction .)
+    LEER            reduce using rule 3 (instructions -> instructions instruction .)
+    SI              reduce using rule 3 (instructions -> instructions instruction .)
+    MIENTRAS        reduce using rule 3 (instructions -> instructions instruction .)
+    PARA            reduce using rule 3 (instructions -> instructions instruction .)
+    FUNCION         reduce using rule 3 (instructions -> instructions instruction .)
+    RETORNAR        reduce using rule 3 (instructions -> instructions instruction .)
+    LLAMAR          reduce using rule 3 (instructions -> instructions instruction .)
+    TIPO_ENTERO     reduce using rule 3 (instructions -> instructions instruction .)
+    TIPO_DECIMAL    reduce using rule 3 (instructions -> instructions instruction .)
+    TIPO_TEXTO      reduce using rule 3 (instructions -> instructions instruction .)
+    SINO            reduce using rule 3 (instructions -> instructions instruction .)
+
+
+state 30
+
+    (14) declaration -> type ID . IGUAL expression
+
+    IGUAL           shift and go to state 46
+
+
+state 31
+
+    (18) assignment -> ID IGUAL . expression
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 47
+    call_stmt                      shift and go to state 38
+
+state 32
+
+    (19) print_stmt -> MOSTRAR expression .
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    FIN             reduce using rule 19 (print_stmt -> MOSTRAR expression .)
+    ID              reduce using rule 19 (print_stmt -> MOSTRAR expression .)
+    MOSTRAR         reduce using rule 19 (print_stmt -> MOSTRAR expression .)
+    LEER            reduce using rule 19 (print_stmt -> MOSTRAR expression .)
+    SI              reduce using rule 19 (print_stmt -> MOSTRAR expression .)
+    MIENTRAS        reduce using rule 19 (print_stmt -> MOSTRAR expression .)
+    PARA            reduce using rule 19 (print_stmt -> MOSTRAR expression .)
+    FUNCION         reduce using rule 19 (print_stmt -> MOSTRAR expression .)
+    RETORNAR        reduce using rule 19 (print_stmt -> MOSTRAR expression .)
+    LLAMAR          reduce using rule 19 (print_stmt -> MOSTRAR expression .)
+    TIPO_ENTERO     reduce using rule 19 (print_stmt -> MOSTRAR expression .)
+    TIPO_DECIMAL    reduce using rule 19 (print_stmt -> MOSTRAR expression .)
+    TIPO_TEXTO      reduce using rule 19 (print_stmt -> MOSTRAR expression .)
+    SINO            reduce using rule 19 (print_stmt -> MOSTRAR expression .)
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+    MAYOR           shift and go to state 52
+    MENOR           shift and go to state 53
+    MAYOR_IGUAL     shift and go to state 54
+    MENOR_IGUAL     shift and go to state 55
+    IGUAL_IGUAL     shift and go to state 56
+    DISTINTO        shift and go to state 57
+
+
+state 33
+
+    (44) expression -> PAREN_IZQ . expression PAREN_DER
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 58
+    call_stmt                      shift and go to state 38
+
+state 34
+
+    (45) expression -> NUM_ENTERO .
+
+    MAS             reduce using rule 45 (expression -> NUM_ENTERO .)
+    MENOS           reduce using rule 45 (expression -> NUM_ENTERO .)
+    POR             reduce using rule 45 (expression -> NUM_ENTERO .)
+    DIV             reduce using rule 45 (expression -> NUM_ENTERO .)
+    MAYOR           reduce using rule 45 (expression -> NUM_ENTERO .)
+    MENOR           reduce using rule 45 (expression -> NUM_ENTERO .)
+    MAYOR_IGUAL     reduce using rule 45 (expression -> NUM_ENTERO .)
+    MENOR_IGUAL     reduce using rule 45 (expression -> NUM_ENTERO .)
+    IGUAL_IGUAL     reduce using rule 45 (expression -> NUM_ENTERO .)
+    DISTINTO        reduce using rule 45 (expression -> NUM_ENTERO .)
+    FIN             reduce using rule 45 (expression -> NUM_ENTERO .)
+    ID              reduce using rule 45 (expression -> NUM_ENTERO .)
+    MOSTRAR         reduce using rule 45 (expression -> NUM_ENTERO .)
+    LEER            reduce using rule 45 (expression -> NUM_ENTERO .)
+    SI              reduce using rule 45 (expression -> NUM_ENTERO .)
+    MIENTRAS        reduce using rule 45 (expression -> NUM_ENTERO .)
+    PARA            reduce using rule 45 (expression -> NUM_ENTERO .)
+    FUNCION         reduce using rule 45 (expression -> NUM_ENTERO .)
+    RETORNAR        reduce using rule 45 (expression -> NUM_ENTERO .)
+    LLAMAR          reduce using rule 45 (expression -> NUM_ENTERO .)
+    TIPO_ENTERO     reduce using rule 45 (expression -> NUM_ENTERO .)
+    TIPO_DECIMAL    reduce using rule 45 (expression -> NUM_ENTERO .)
+    TIPO_TEXTO      reduce using rule 45 (expression -> NUM_ENTERO .)
+    SINO            reduce using rule 45 (expression -> NUM_ENTERO .)
+    ENTONCES        reduce using rule 45 (expression -> NUM_ENTERO .)
+    HACER           reduce using rule 45 (expression -> NUM_ENTERO .)
+    PAREN_DER       reduce using rule 45 (expression -> NUM_ENTERO .)
+    HASTA           reduce using rule 45 (expression -> NUM_ENTERO .)
+    COMA            reduce using rule 45 (expression -> NUM_ENTERO .)
+    PASO            reduce using rule 45 (expression -> NUM_ENTERO .)
+
+
+state 35
+
+    (46) expression -> NUM_DECIMAL .
+
+    MAS             reduce using rule 46 (expression -> NUM_DECIMAL .)
+    MENOS           reduce using rule 46 (expression -> NUM_DECIMAL .)
+    POR             reduce using rule 46 (expression -> NUM_DECIMAL .)
+    DIV             reduce using rule 46 (expression -> NUM_DECIMAL .)
+    MAYOR           reduce using rule 46 (expression -> NUM_DECIMAL .)
+    MENOR           reduce using rule 46 (expression -> NUM_DECIMAL .)
+    MAYOR_IGUAL     reduce using rule 46 (expression -> NUM_DECIMAL .)
+    MENOR_IGUAL     reduce using rule 46 (expression -> NUM_DECIMAL .)
+    IGUAL_IGUAL     reduce using rule 46 (expression -> NUM_DECIMAL .)
+    DISTINTO        reduce using rule 46 (expression -> NUM_DECIMAL .)
+    FIN             reduce using rule 46 (expression -> NUM_DECIMAL .)
+    ID              reduce using rule 46 (expression -> NUM_DECIMAL .)
+    MOSTRAR         reduce using rule 46 (expression -> NUM_DECIMAL .)
+    LEER            reduce using rule 46 (expression -> NUM_DECIMAL .)
+    SI              reduce using rule 46 (expression -> NUM_DECIMAL .)
+    MIENTRAS        reduce using rule 46 (expression -> NUM_DECIMAL .)
+    PARA            reduce using rule 46 (expression -> NUM_DECIMAL .)
+    FUNCION         reduce using rule 46 (expression -> NUM_DECIMAL .)
+    RETORNAR        reduce using rule 46 (expression -> NUM_DECIMAL .)
+    LLAMAR          reduce using rule 46 (expression -> NUM_DECIMAL .)
+    TIPO_ENTERO     reduce using rule 46 (expression -> NUM_DECIMAL .)
+    TIPO_DECIMAL    reduce using rule 46 (expression -> NUM_DECIMAL .)
+    TIPO_TEXTO      reduce using rule 46 (expression -> NUM_DECIMAL .)
+    SINO            reduce using rule 46 (expression -> NUM_DECIMAL .)
+    ENTONCES        reduce using rule 46 (expression -> NUM_DECIMAL .)
+    HACER           reduce using rule 46 (expression -> NUM_DECIMAL .)
+    PAREN_DER       reduce using rule 46 (expression -> NUM_DECIMAL .)
+    HASTA           reduce using rule 46 (expression -> NUM_DECIMAL .)
+    COMA            reduce using rule 46 (expression -> NUM_DECIMAL .)
+    PASO            reduce using rule 46 (expression -> NUM_DECIMAL .)
+
+
+state 36
+
+    (47) expression -> CADENA .
+
+    MAS             reduce using rule 47 (expression -> CADENA .)
+    MENOS           reduce using rule 47 (expression -> CADENA .)
+    POR             reduce using rule 47 (expression -> CADENA .)
+    DIV             reduce using rule 47 (expression -> CADENA .)
+    MAYOR           reduce using rule 47 (expression -> CADENA .)
+    MENOR           reduce using rule 47 (expression -> CADENA .)
+    MAYOR_IGUAL     reduce using rule 47 (expression -> CADENA .)
+    MENOR_IGUAL     reduce using rule 47 (expression -> CADENA .)
+    IGUAL_IGUAL     reduce using rule 47 (expression -> CADENA .)
+    DISTINTO        reduce using rule 47 (expression -> CADENA .)
+    FIN             reduce using rule 47 (expression -> CADENA .)
+    ID              reduce using rule 47 (expression -> CADENA .)
+    MOSTRAR         reduce using rule 47 (expression -> CADENA .)
+    LEER            reduce using rule 47 (expression -> CADENA .)
+    SI              reduce using rule 47 (expression -> CADENA .)
+    MIENTRAS        reduce using rule 47 (expression -> CADENA .)
+    PARA            reduce using rule 47 (expression -> CADENA .)
+    FUNCION         reduce using rule 47 (expression -> CADENA .)
+    RETORNAR        reduce using rule 47 (expression -> CADENA .)
+    LLAMAR          reduce using rule 47 (expression -> CADENA .)
+    TIPO_ENTERO     reduce using rule 47 (expression -> CADENA .)
+    TIPO_DECIMAL    reduce using rule 47 (expression -> CADENA .)
+    TIPO_TEXTO      reduce using rule 47 (expression -> CADENA .)
+    SINO            reduce using rule 47 (expression -> CADENA .)
+    ENTONCES        reduce using rule 47 (expression -> CADENA .)
+    HACER           reduce using rule 47 (expression -> CADENA .)
+    PAREN_DER       reduce using rule 47 (expression -> CADENA .)
+    HASTA           reduce using rule 47 (expression -> CADENA .)
+    COMA            reduce using rule 47 (expression -> CADENA .)
+    PASO            reduce using rule 47 (expression -> CADENA .)
+
+
+state 37
+
+    (48) expression -> ID .
+
+    MAS             reduce using rule 48 (expression -> ID .)
+    MENOS           reduce using rule 48 (expression -> ID .)
+    POR             reduce using rule 48 (expression -> ID .)
+    DIV             reduce using rule 48 (expression -> ID .)
+    MAYOR           reduce using rule 48 (expression -> ID .)
+    MENOR           reduce using rule 48 (expression -> ID .)
+    MAYOR_IGUAL     reduce using rule 48 (expression -> ID .)
+    MENOR_IGUAL     reduce using rule 48 (expression -> ID .)
+    IGUAL_IGUAL     reduce using rule 48 (expression -> ID .)
+    DISTINTO        reduce using rule 48 (expression -> ID .)
+    FIN             reduce using rule 48 (expression -> ID .)
+    ID              reduce using rule 48 (expression -> ID .)
+    MOSTRAR         reduce using rule 48 (expression -> ID .)
+    LEER            reduce using rule 48 (expression -> ID .)
+    SI              reduce using rule 48 (expression -> ID .)
+    MIENTRAS        reduce using rule 48 (expression -> ID .)
+    PARA            reduce using rule 48 (expression -> ID .)
+    FUNCION         reduce using rule 48 (expression -> ID .)
+    RETORNAR        reduce using rule 48 (expression -> ID .)
+    LLAMAR          reduce using rule 48 (expression -> ID .)
+    TIPO_ENTERO     reduce using rule 48 (expression -> ID .)
+    TIPO_DECIMAL    reduce using rule 48 (expression -> ID .)
+    TIPO_TEXTO      reduce using rule 48 (expression -> ID .)
+    SINO            reduce using rule 48 (expression -> ID .)
+    ENTONCES        reduce using rule 48 (expression -> ID .)
+    HACER           reduce using rule 48 (expression -> ID .)
+    PAREN_DER       reduce using rule 48 (expression -> ID .)
+    HASTA           reduce using rule 48 (expression -> ID .)
+    COMA            reduce using rule 48 (expression -> ID .)
+    PASO            reduce using rule 48 (expression -> ID .)
+
+
+state 38
+
+    (49) expression -> call_stmt .
+
+    MAS             reduce using rule 49 (expression -> call_stmt .)
+    MENOS           reduce using rule 49 (expression -> call_stmt .)
+    POR             reduce using rule 49 (expression -> call_stmt .)
+    DIV             reduce using rule 49 (expression -> call_stmt .)
+    MAYOR           reduce using rule 49 (expression -> call_stmt .)
+    MENOR           reduce using rule 49 (expression -> call_stmt .)
+    MAYOR_IGUAL     reduce using rule 49 (expression -> call_stmt .)
+    MENOR_IGUAL     reduce using rule 49 (expression -> call_stmt .)
+    IGUAL_IGUAL     reduce using rule 49 (expression -> call_stmt .)
+    DISTINTO        reduce using rule 49 (expression -> call_stmt .)
+    FIN             reduce using rule 49 (expression -> call_stmt .)
+    ID              reduce using rule 49 (expression -> call_stmt .)
+    MOSTRAR         reduce using rule 49 (expression -> call_stmt .)
+    LEER            reduce using rule 49 (expression -> call_stmt .)
+    SI              reduce using rule 49 (expression -> call_stmt .)
+    MIENTRAS        reduce using rule 49 (expression -> call_stmt .)
+    PARA            reduce using rule 49 (expression -> call_stmt .)
+    FUNCION         reduce using rule 49 (expression -> call_stmt .)
+    RETORNAR        reduce using rule 49 (expression -> call_stmt .)
+    LLAMAR          reduce using rule 49 (expression -> call_stmt .)
+    TIPO_ENTERO     reduce using rule 49 (expression -> call_stmt .)
+    TIPO_DECIMAL    reduce using rule 49 (expression -> call_stmt .)
+    TIPO_TEXTO      reduce using rule 49 (expression -> call_stmt .)
+    SINO            reduce using rule 49 (expression -> call_stmt .)
+    ENTONCES        reduce using rule 49 (expression -> call_stmt .)
+    HACER           reduce using rule 49 (expression -> call_stmt .)
+    PAREN_DER       reduce using rule 49 (expression -> call_stmt .)
+    HASTA           reduce using rule 49 (expression -> call_stmt .)
+    COMA            reduce using rule 49 (expression -> call_stmt .)
+    PASO            reduce using rule 49 (expression -> call_stmt .)
+
+
+state 39
+
+    (20) read_stmt -> LEER ID .
+
+    FIN             reduce using rule 20 (read_stmt -> LEER ID .)
+    ID              reduce using rule 20 (read_stmt -> LEER ID .)
+    MOSTRAR         reduce using rule 20 (read_stmt -> LEER ID .)
+    LEER            reduce using rule 20 (read_stmt -> LEER ID .)
+    SI              reduce using rule 20 (read_stmt -> LEER ID .)
+    MIENTRAS        reduce using rule 20 (read_stmt -> LEER ID .)
+    PARA            reduce using rule 20 (read_stmt -> LEER ID .)
+    FUNCION         reduce using rule 20 (read_stmt -> LEER ID .)
+    RETORNAR        reduce using rule 20 (read_stmt -> LEER ID .)
+    LLAMAR          reduce using rule 20 (read_stmt -> LEER ID .)
+    TIPO_ENTERO     reduce using rule 20 (read_stmt -> LEER ID .)
+    TIPO_DECIMAL    reduce using rule 20 (read_stmt -> LEER ID .)
+    TIPO_TEXTO      reduce using rule 20 (read_stmt -> LEER ID .)
+    SINO            reduce using rule 20 (read_stmt -> LEER ID .)
+
+
+state 40
+
+    (21) if_stmt -> SI expression . ENTONCES instructions FIN
+    (22) if_stmt -> SI expression . ENTONCES instructions SINO instructions FIN
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    ENTONCES        shift and go to state 59
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+    MAYOR           shift and go to state 52
+    MENOR           shift and go to state 53
+    MAYOR_IGUAL     shift and go to state 54
+    MENOR_IGUAL     shift and go to state 55
+    IGUAL_IGUAL     shift and go to state 56
+    DISTINTO        shift and go to state 57
+
+
+state 41
+
+    (23) while_stmt -> MIENTRAS expression . HACER instructions FIN
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    HACER           shift and go to state 60
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+    MAYOR           shift and go to state 52
+    MENOR           shift and go to state 53
+    MAYOR_IGUAL     shift and go to state 54
+    MENOR_IGUAL     shift and go to state 55
+    IGUAL_IGUAL     shift and go to state 56
+    DISTINTO        shift and go to state 57
+
+
+state 42
+
+    (24) for_stmt -> PARA ID . IGUAL expression HASTA expression PASO expression HACER instructions FIN
+
+    IGUAL           shift and go to state 61
+
+
+state 43
+
+    (25) function_stmt -> FUNCION ID . PAREN_IZQ params PAREN_DER instructions FIN
+
+    PAREN_IZQ       shift and go to state 62
+
+
+state 44
+
+    (29) return_stmt -> RETORNAR expression .
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    FIN             reduce using rule 29 (return_stmt -> RETORNAR expression .)
+    ID              reduce using rule 29 (return_stmt -> RETORNAR expression .)
+    MOSTRAR         reduce using rule 29 (return_stmt -> RETORNAR expression .)
+    LEER            reduce using rule 29 (return_stmt -> RETORNAR expression .)
+    SI              reduce using rule 29 (return_stmt -> RETORNAR expression .)
+    MIENTRAS        reduce using rule 29 (return_stmt -> RETORNAR expression .)
+    PARA            reduce using rule 29 (return_stmt -> RETORNAR expression .)
+    FUNCION         reduce using rule 29 (return_stmt -> RETORNAR expression .)
+    RETORNAR        reduce using rule 29 (return_stmt -> RETORNAR expression .)
+    LLAMAR          reduce using rule 29 (return_stmt -> RETORNAR expression .)
+    TIPO_ENTERO     reduce using rule 29 (return_stmt -> RETORNAR expression .)
+    TIPO_DECIMAL    reduce using rule 29 (return_stmt -> RETORNAR expression .)
+    TIPO_TEXTO      reduce using rule 29 (return_stmt -> RETORNAR expression .)
+    SINO            reduce using rule 29 (return_stmt -> RETORNAR expression .)
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+    MAYOR           shift and go to state 52
+    MENOR           shift and go to state 53
+    MAYOR_IGUAL     shift and go to state 54
+    MENOR_IGUAL     shift and go to state 55
+    IGUAL_IGUAL     shift and go to state 56
+    DISTINTO        shift and go to state 57
+
+
+state 45
+
+    (30) call_stmt -> LLAMAR ID . PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 63
+
+
+state 46
+
+    (14) declaration -> type ID IGUAL . expression
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 64
+    call_stmt                      shift and go to state 38
+
+state 47
+
+    (18) assignment -> ID IGUAL expression .
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    FIN             reduce using rule 18 (assignment -> ID IGUAL expression .)
+    ID              reduce using rule 18 (assignment -> ID IGUAL expression .)
+    MOSTRAR         reduce using rule 18 (assignment -> ID IGUAL expression .)
+    LEER            reduce using rule 18 (assignment -> ID IGUAL expression .)
+    SI              reduce using rule 18 (assignment -> ID IGUAL expression .)
+    MIENTRAS        reduce using rule 18 (assignment -> ID IGUAL expression .)
+    PARA            reduce using rule 18 (assignment -> ID IGUAL expression .)
+    FUNCION         reduce using rule 18 (assignment -> ID IGUAL expression .)
+    RETORNAR        reduce using rule 18 (assignment -> ID IGUAL expression .)
+    LLAMAR          reduce using rule 18 (assignment -> ID IGUAL expression .)
+    TIPO_ENTERO     reduce using rule 18 (assignment -> ID IGUAL expression .)
+    TIPO_DECIMAL    reduce using rule 18 (assignment -> ID IGUAL expression .)
+    TIPO_TEXTO      reduce using rule 18 (assignment -> ID IGUAL expression .)
+    SINO            reduce using rule 18 (assignment -> ID IGUAL expression .)
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+    MAYOR           shift and go to state 52
+    MENOR           shift and go to state 53
+    MAYOR_IGUAL     shift and go to state 54
+    MENOR_IGUAL     shift and go to state 55
+    IGUAL_IGUAL     shift and go to state 56
+    DISTINTO        shift and go to state 57
+
+
+state 48
+
+    (34) expression -> expression MAS . expression
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 65
+    call_stmt                      shift and go to state 38
+
+state 49
+
+    (35) expression -> expression MENOS . expression
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 66
+    call_stmt                      shift and go to state 38
+
+state 50
+
+    (36) expression -> expression POR . expression
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 67
+    call_stmt                      shift and go to state 38
+
+state 51
+
+    (37) expression -> expression DIV . expression
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 68
+    call_stmt                      shift and go to state 38
+
+state 52
+
+    (38) expression -> expression MAYOR . expression
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 69
+    call_stmt                      shift and go to state 38
+
+state 53
+
+    (39) expression -> expression MENOR . expression
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 70
+    call_stmt                      shift and go to state 38
+
+state 54
+
+    (40) expression -> expression MAYOR_IGUAL . expression
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 71
+    call_stmt                      shift and go to state 38
+
+state 55
+
+    (41) expression -> expression MENOR_IGUAL . expression
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 72
+    call_stmt                      shift and go to state 38
+
+state 56
+
+    (42) expression -> expression IGUAL_IGUAL . expression
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 73
+    call_stmt                      shift and go to state 38
+
+state 57
+
+    (43) expression -> expression DISTINTO . expression
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 74
+    call_stmt                      shift and go to state 38
+
+state 58
+
+    (44) expression -> PAREN_IZQ expression . PAREN_DER
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    PAREN_DER       shift and go to state 75
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+    MAYOR           shift and go to state 52
+    MENOR           shift and go to state 53
+    MAYOR_IGUAL     shift and go to state 54
+    MENOR_IGUAL     shift and go to state 55
+    IGUAL_IGUAL     shift and go to state 56
+    DISTINTO        shift and go to state 57
+
+
+state 59
+
+    (21) if_stmt -> SI expression ENTONCES . instructions FIN
+    (22) if_stmt -> SI expression ENTONCES . instructions SINO instructions FIN
+    (2) instructions -> . instruction
+    (3) instructions -> . instructions instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignment
+    (6) instruction -> . print_stmt
+    (7) instruction -> . read_stmt
+    (8) instruction -> . if_stmt
+    (9) instruction -> . while_stmt
+    (10) instruction -> . for_stmt
+    (11) instruction -> . function_stmt
+    (12) instruction -> . return_stmt
+    (13) instruction -> . call_stmt
+    (14) declaration -> . type ID IGUAL expression
+    (18) assignment -> . ID IGUAL expression
+    (19) print_stmt -> . MOSTRAR expression
+    (20) read_stmt -> . LEER ID
+    (21) if_stmt -> . SI expression ENTONCES instructions FIN
+    (22) if_stmt -> . SI expression ENTONCES instructions SINO instructions FIN
+    (23) while_stmt -> . MIENTRAS expression HACER instructions FIN
+    (24) for_stmt -> . PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN
+    (25) function_stmt -> . FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN
+    (29) return_stmt -> . RETORNAR expression
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+    (15) type -> . TIPO_ENTERO
+    (16) type -> . TIPO_DECIMAL
+    (17) type -> . TIPO_TEXTO
+
+    ID              shift and go to state 16
+    MOSTRAR         shift and go to state 17
+    LEER            shift and go to state 18
+    SI              shift and go to state 19
+    MIENTRAS        shift and go to state 20
+    PARA            shift and go to state 21
+    FUNCION         shift and go to state 22
+    RETORNAR        shift and go to state 23
+    LLAMAR          shift and go to state 24
+    TIPO_ENTERO     shift and go to state 25
+    TIPO_DECIMAL    shift and go to state 26
+    TIPO_TEXTO      shift and go to state 27
+
+    instructions                   shift and go to state 76
+    instruction                    shift and go to state 4
+    declaration                    shift and go to state 5
+    assignment                     shift and go to state 6
+    print_stmt                     shift and go to state 7
+    read_stmt                      shift and go to state 8
+    if_stmt                        shift and go to state 9
+    while_stmt                     shift and go to state 10
+    for_stmt                       shift and go to state 11
+    function_stmt                  shift and go to state 12
+    return_stmt                    shift and go to state 13
+    call_stmt                      shift and go to state 14
+    type                           shift and go to state 15
+
+state 60
+
+    (23) while_stmt -> MIENTRAS expression HACER . instructions FIN
+    (2) instructions -> . instruction
+    (3) instructions -> . instructions instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignment
+    (6) instruction -> . print_stmt
+    (7) instruction -> . read_stmt
+    (8) instruction -> . if_stmt
+    (9) instruction -> . while_stmt
+    (10) instruction -> . for_stmt
+    (11) instruction -> . function_stmt
+    (12) instruction -> . return_stmt
+    (13) instruction -> . call_stmt
+    (14) declaration -> . type ID IGUAL expression
+    (18) assignment -> . ID IGUAL expression
+    (19) print_stmt -> . MOSTRAR expression
+    (20) read_stmt -> . LEER ID
+    (21) if_stmt -> . SI expression ENTONCES instructions FIN
+    (22) if_stmt -> . SI expression ENTONCES instructions SINO instructions FIN
+    (23) while_stmt -> . MIENTRAS expression HACER instructions FIN
+    (24) for_stmt -> . PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN
+    (25) function_stmt -> . FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN
+    (29) return_stmt -> . RETORNAR expression
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+    (15) type -> . TIPO_ENTERO
+    (16) type -> . TIPO_DECIMAL
+    (17) type -> . TIPO_TEXTO
+
+    ID              shift and go to state 16
+    MOSTRAR         shift and go to state 17
+    LEER            shift and go to state 18
+    SI              shift and go to state 19
+    MIENTRAS        shift and go to state 20
+    PARA            shift and go to state 21
+    FUNCION         shift and go to state 22
+    RETORNAR        shift and go to state 23
+    LLAMAR          shift and go to state 24
+    TIPO_ENTERO     shift and go to state 25
+    TIPO_DECIMAL    shift and go to state 26
+    TIPO_TEXTO      shift and go to state 27
+
+    instructions                   shift and go to state 77
+    instruction                    shift and go to state 4
+    declaration                    shift and go to state 5
+    assignment                     shift and go to state 6
+    print_stmt                     shift and go to state 7
+    read_stmt                      shift and go to state 8
+    if_stmt                        shift and go to state 9
+    while_stmt                     shift and go to state 10
+    for_stmt                       shift and go to state 11
+    function_stmt                  shift and go to state 12
+    return_stmt                    shift and go to state 13
+    call_stmt                      shift and go to state 14
+    type                           shift and go to state 15
+
+state 61
+
+    (24) for_stmt -> PARA ID IGUAL . expression HASTA expression PASO expression HACER instructions FIN
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 78
+    call_stmt                      shift and go to state 38
+
+state 62
+
+    (25) function_stmt -> FUNCION ID PAREN_IZQ . params PAREN_DER instructions FIN
+    (26) params -> . ID
+    (27) params -> . params COMA ID
+    (28) params -> . empty
+    (50) empty -> .
+
+    ID              shift and go to state 79
+    PAREN_DER       reduce using rule 50 (empty -> .)
+    COMA            reduce using rule 50 (empty -> .)
+
+    params                         shift and go to state 80
+    empty                          shift and go to state 81
+
+state 63
+
+    (30) call_stmt -> LLAMAR ID PAREN_IZQ . args PAREN_DER
+    (31) args -> . expression
+    (32) args -> . args COMA expression
+    (33) args -> . empty
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (50) empty -> .
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    PAREN_DER       reduce using rule 50 (empty -> .)
+    COMA            reduce using rule 50 (empty -> .)
+    LLAMAR          shift and go to state 24
+
+    args                           shift and go to state 82
+    expression                     shift and go to state 83
+    empty                          shift and go to state 84
+    call_stmt                      shift and go to state 38
+
+state 64
+
+    (14) declaration -> type ID IGUAL expression .
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    FIN             reduce using rule 14 (declaration -> type ID IGUAL expression .)
+    ID              reduce using rule 14 (declaration -> type ID IGUAL expression .)
+    MOSTRAR         reduce using rule 14 (declaration -> type ID IGUAL expression .)
+    LEER            reduce using rule 14 (declaration -> type ID IGUAL expression .)
+    SI              reduce using rule 14 (declaration -> type ID IGUAL expression .)
+    MIENTRAS        reduce using rule 14 (declaration -> type ID IGUAL expression .)
+    PARA            reduce using rule 14 (declaration -> type ID IGUAL expression .)
+    FUNCION         reduce using rule 14 (declaration -> type ID IGUAL expression .)
+    RETORNAR        reduce using rule 14 (declaration -> type ID IGUAL expression .)
+    LLAMAR          reduce using rule 14 (declaration -> type ID IGUAL expression .)
+    TIPO_ENTERO     reduce using rule 14 (declaration -> type ID IGUAL expression .)
+    TIPO_DECIMAL    reduce using rule 14 (declaration -> type ID IGUAL expression .)
+    TIPO_TEXTO      reduce using rule 14 (declaration -> type ID IGUAL expression .)
+    SINO            reduce using rule 14 (declaration -> type ID IGUAL expression .)
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+    MAYOR           shift and go to state 52
+    MENOR           shift and go to state 53
+    MAYOR_IGUAL     shift and go to state 54
+    MENOR_IGUAL     shift and go to state 55
+    IGUAL_IGUAL     shift and go to state 56
+    DISTINTO        shift and go to state 57
+
+
+state 65
+
+    (34) expression -> expression MAS expression .
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    MAS             reduce using rule 34 (expression -> expression MAS expression .)
+    MENOS           reduce using rule 34 (expression -> expression MAS expression .)
+    MAYOR           reduce using rule 34 (expression -> expression MAS expression .)
+    MENOR           reduce using rule 34 (expression -> expression MAS expression .)
+    MAYOR_IGUAL     reduce using rule 34 (expression -> expression MAS expression .)
+    MENOR_IGUAL     reduce using rule 34 (expression -> expression MAS expression .)
+    IGUAL_IGUAL     reduce using rule 34 (expression -> expression MAS expression .)
+    DISTINTO        reduce using rule 34 (expression -> expression MAS expression .)
+    FIN             reduce using rule 34 (expression -> expression MAS expression .)
+    ID              reduce using rule 34 (expression -> expression MAS expression .)
+    MOSTRAR         reduce using rule 34 (expression -> expression MAS expression .)
+    LEER            reduce using rule 34 (expression -> expression MAS expression .)
+    SI              reduce using rule 34 (expression -> expression MAS expression .)
+    MIENTRAS        reduce using rule 34 (expression -> expression MAS expression .)
+    PARA            reduce using rule 34 (expression -> expression MAS expression .)
+    FUNCION         reduce using rule 34 (expression -> expression MAS expression .)
+    RETORNAR        reduce using rule 34 (expression -> expression MAS expression .)
+    LLAMAR          reduce using rule 34 (expression -> expression MAS expression .)
+    TIPO_ENTERO     reduce using rule 34 (expression -> expression MAS expression .)
+    TIPO_DECIMAL    reduce using rule 34 (expression -> expression MAS expression .)
+    TIPO_TEXTO      reduce using rule 34 (expression -> expression MAS expression .)
+    SINO            reduce using rule 34 (expression -> expression MAS expression .)
+    ENTONCES        reduce using rule 34 (expression -> expression MAS expression .)
+    HACER           reduce using rule 34 (expression -> expression MAS expression .)
+    PAREN_DER       reduce using rule 34 (expression -> expression MAS expression .)
+    HASTA           reduce using rule 34 (expression -> expression MAS expression .)
+    COMA            reduce using rule 34 (expression -> expression MAS expression .)
+    PASO            reduce using rule 34 (expression -> expression MAS expression .)
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+
+  ! POR             [ reduce using rule 34 (expression -> expression MAS expression .) ]
+  ! DIV             [ reduce using rule 34 (expression -> expression MAS expression .) ]
+  ! MAS             [ shift and go to state 48 ]
+  ! MENOS           [ shift and go to state 49 ]
+  ! MAYOR           [ shift and go to state 52 ]
+  ! MENOR           [ shift and go to state 53 ]
+  ! MAYOR_IGUAL     [ shift and go to state 54 ]
+  ! MENOR_IGUAL     [ shift and go to state 55 ]
+  ! IGUAL_IGUAL     [ shift and go to state 56 ]
+  ! DISTINTO        [ shift and go to state 57 ]
+
+
+state 66
+
+    (35) expression -> expression MENOS expression .
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    MAS             reduce using rule 35 (expression -> expression MENOS expression .)
+    MENOS           reduce using rule 35 (expression -> expression MENOS expression .)
+    MAYOR           reduce using rule 35 (expression -> expression MENOS expression .)
+    MENOR           reduce using rule 35 (expression -> expression MENOS expression .)
+    MAYOR_IGUAL     reduce using rule 35 (expression -> expression MENOS expression .)
+    MENOR_IGUAL     reduce using rule 35 (expression -> expression MENOS expression .)
+    IGUAL_IGUAL     reduce using rule 35 (expression -> expression MENOS expression .)
+    DISTINTO        reduce using rule 35 (expression -> expression MENOS expression .)
+    FIN             reduce using rule 35 (expression -> expression MENOS expression .)
+    ID              reduce using rule 35 (expression -> expression MENOS expression .)
+    MOSTRAR         reduce using rule 35 (expression -> expression MENOS expression .)
+    LEER            reduce using rule 35 (expression -> expression MENOS expression .)
+    SI              reduce using rule 35 (expression -> expression MENOS expression .)
+    MIENTRAS        reduce using rule 35 (expression -> expression MENOS expression .)
+    PARA            reduce using rule 35 (expression -> expression MENOS expression .)
+    FUNCION         reduce using rule 35 (expression -> expression MENOS expression .)
+    RETORNAR        reduce using rule 35 (expression -> expression MENOS expression .)
+    LLAMAR          reduce using rule 35 (expression -> expression MENOS expression .)
+    TIPO_ENTERO     reduce using rule 35 (expression -> expression MENOS expression .)
+    TIPO_DECIMAL    reduce using rule 35 (expression -> expression MENOS expression .)
+    TIPO_TEXTO      reduce using rule 35 (expression -> expression MENOS expression .)
+    SINO            reduce using rule 35 (expression -> expression MENOS expression .)
+    ENTONCES        reduce using rule 35 (expression -> expression MENOS expression .)
+    HACER           reduce using rule 35 (expression -> expression MENOS expression .)
+    PAREN_DER       reduce using rule 35 (expression -> expression MENOS expression .)
+    HASTA           reduce using rule 35 (expression -> expression MENOS expression .)
+    COMA            reduce using rule 35 (expression -> expression MENOS expression .)
+    PASO            reduce using rule 35 (expression -> expression MENOS expression .)
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+
+  ! POR             [ reduce using rule 35 (expression -> expression MENOS expression .) ]
+  ! DIV             [ reduce using rule 35 (expression -> expression MENOS expression .) ]
+  ! MAS             [ shift and go to state 48 ]
+  ! MENOS           [ shift and go to state 49 ]
+  ! MAYOR           [ shift and go to state 52 ]
+  ! MENOR           [ shift and go to state 53 ]
+  ! MAYOR_IGUAL     [ shift and go to state 54 ]
+  ! MENOR_IGUAL     [ shift and go to state 55 ]
+  ! IGUAL_IGUAL     [ shift and go to state 56 ]
+  ! DISTINTO        [ shift and go to state 57 ]
+
+
+state 67
+
+    (36) expression -> expression POR expression .
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    MAS             reduce using rule 36 (expression -> expression POR expression .)
+    MENOS           reduce using rule 36 (expression -> expression POR expression .)
+    POR             reduce using rule 36 (expression -> expression POR expression .)
+    DIV             reduce using rule 36 (expression -> expression POR expression .)
+    MAYOR           reduce using rule 36 (expression -> expression POR expression .)
+    MENOR           reduce using rule 36 (expression -> expression POR expression .)
+    MAYOR_IGUAL     reduce using rule 36 (expression -> expression POR expression .)
+    MENOR_IGUAL     reduce using rule 36 (expression -> expression POR expression .)
+    IGUAL_IGUAL     reduce using rule 36 (expression -> expression POR expression .)
+    DISTINTO        reduce using rule 36 (expression -> expression POR expression .)
+    FIN             reduce using rule 36 (expression -> expression POR expression .)
+    ID              reduce using rule 36 (expression -> expression POR expression .)
+    MOSTRAR         reduce using rule 36 (expression -> expression POR expression .)
+    LEER            reduce using rule 36 (expression -> expression POR expression .)
+    SI              reduce using rule 36 (expression -> expression POR expression .)
+    MIENTRAS        reduce using rule 36 (expression -> expression POR expression .)
+    PARA            reduce using rule 36 (expression -> expression POR expression .)
+    FUNCION         reduce using rule 36 (expression -> expression POR expression .)
+    RETORNAR        reduce using rule 36 (expression -> expression POR expression .)
+    LLAMAR          reduce using rule 36 (expression -> expression POR expression .)
+    TIPO_ENTERO     reduce using rule 36 (expression -> expression POR expression .)
+    TIPO_DECIMAL    reduce using rule 36 (expression -> expression POR expression .)
+    TIPO_TEXTO      reduce using rule 36 (expression -> expression POR expression .)
+    SINO            reduce using rule 36 (expression -> expression POR expression .)
+    ENTONCES        reduce using rule 36 (expression -> expression POR expression .)
+    HACER           reduce using rule 36 (expression -> expression POR expression .)
+    PAREN_DER       reduce using rule 36 (expression -> expression POR expression .)
+    HASTA           reduce using rule 36 (expression -> expression POR expression .)
+    COMA            reduce using rule 36 (expression -> expression POR expression .)
+    PASO            reduce using rule 36 (expression -> expression POR expression .)
+
+  ! MAS             [ shift and go to state 48 ]
+  ! MENOS           [ shift and go to state 49 ]
+  ! POR             [ shift and go to state 50 ]
+  ! DIV             [ shift and go to state 51 ]
+  ! MAYOR           [ shift and go to state 52 ]
+  ! MENOR           [ shift and go to state 53 ]
+  ! MAYOR_IGUAL     [ shift and go to state 54 ]
+  ! MENOR_IGUAL     [ shift and go to state 55 ]
+  ! IGUAL_IGUAL     [ shift and go to state 56 ]
+  ! DISTINTO        [ shift and go to state 57 ]
+
+
+state 68
+
+    (37) expression -> expression DIV expression .
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    MAS             reduce using rule 37 (expression -> expression DIV expression .)
+    MENOS           reduce using rule 37 (expression -> expression DIV expression .)
+    POR             reduce using rule 37 (expression -> expression DIV expression .)
+    DIV             reduce using rule 37 (expression -> expression DIV expression .)
+    MAYOR           reduce using rule 37 (expression -> expression DIV expression .)
+    MENOR           reduce using rule 37 (expression -> expression DIV expression .)
+    MAYOR_IGUAL     reduce using rule 37 (expression -> expression DIV expression .)
+    MENOR_IGUAL     reduce using rule 37 (expression -> expression DIV expression .)
+    IGUAL_IGUAL     reduce using rule 37 (expression -> expression DIV expression .)
+    DISTINTO        reduce using rule 37 (expression -> expression DIV expression .)
+    FIN             reduce using rule 37 (expression -> expression DIV expression .)
+    ID              reduce using rule 37 (expression -> expression DIV expression .)
+    MOSTRAR         reduce using rule 37 (expression -> expression DIV expression .)
+    LEER            reduce using rule 37 (expression -> expression DIV expression .)
+    SI              reduce using rule 37 (expression -> expression DIV expression .)
+    MIENTRAS        reduce using rule 37 (expression -> expression DIV expression .)
+    PARA            reduce using rule 37 (expression -> expression DIV expression .)
+    FUNCION         reduce using rule 37 (expression -> expression DIV expression .)
+    RETORNAR        reduce using rule 37 (expression -> expression DIV expression .)
+    LLAMAR          reduce using rule 37 (expression -> expression DIV expression .)
+    TIPO_ENTERO     reduce using rule 37 (expression -> expression DIV expression .)
+    TIPO_DECIMAL    reduce using rule 37 (expression -> expression DIV expression .)
+    TIPO_TEXTO      reduce using rule 37 (expression -> expression DIV expression .)
+    SINO            reduce using rule 37 (expression -> expression DIV expression .)
+    ENTONCES        reduce using rule 37 (expression -> expression DIV expression .)
+    HACER           reduce using rule 37 (expression -> expression DIV expression .)
+    PAREN_DER       reduce using rule 37 (expression -> expression DIV expression .)
+    HASTA           reduce using rule 37 (expression -> expression DIV expression .)
+    COMA            reduce using rule 37 (expression -> expression DIV expression .)
+    PASO            reduce using rule 37 (expression -> expression DIV expression .)
+
+  ! MAS             [ shift and go to state 48 ]
+  ! MENOS           [ shift and go to state 49 ]
+  ! POR             [ shift and go to state 50 ]
+  ! DIV             [ shift and go to state 51 ]
+  ! MAYOR           [ shift and go to state 52 ]
+  ! MENOR           [ shift and go to state 53 ]
+  ! MAYOR_IGUAL     [ shift and go to state 54 ]
+  ! MENOR_IGUAL     [ shift and go to state 55 ]
+  ! IGUAL_IGUAL     [ shift and go to state 56 ]
+  ! DISTINTO        [ shift and go to state 57 ]
+
+
+state 69
+
+    (38) expression -> expression MAYOR expression .
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    MAYOR           reduce using rule 38 (expression -> expression MAYOR expression .)
+    MENOR           reduce using rule 38 (expression -> expression MAYOR expression .)
+    MAYOR_IGUAL     reduce using rule 38 (expression -> expression MAYOR expression .)
+    MENOR_IGUAL     reduce using rule 38 (expression -> expression MAYOR expression .)
+    IGUAL_IGUAL     reduce using rule 38 (expression -> expression MAYOR expression .)
+    DISTINTO        reduce using rule 38 (expression -> expression MAYOR expression .)
+    FIN             reduce using rule 38 (expression -> expression MAYOR expression .)
+    ID              reduce using rule 38 (expression -> expression MAYOR expression .)
+    MOSTRAR         reduce using rule 38 (expression -> expression MAYOR expression .)
+    LEER            reduce using rule 38 (expression -> expression MAYOR expression .)
+    SI              reduce using rule 38 (expression -> expression MAYOR expression .)
+    MIENTRAS        reduce using rule 38 (expression -> expression MAYOR expression .)
+    PARA            reduce using rule 38 (expression -> expression MAYOR expression .)
+    FUNCION         reduce using rule 38 (expression -> expression MAYOR expression .)
+    RETORNAR        reduce using rule 38 (expression -> expression MAYOR expression .)
+    LLAMAR          reduce using rule 38 (expression -> expression MAYOR expression .)
+    TIPO_ENTERO     reduce using rule 38 (expression -> expression MAYOR expression .)
+    TIPO_DECIMAL    reduce using rule 38 (expression -> expression MAYOR expression .)
+    TIPO_TEXTO      reduce using rule 38 (expression -> expression MAYOR expression .)
+    SINO            reduce using rule 38 (expression -> expression MAYOR expression .)
+    ENTONCES        reduce using rule 38 (expression -> expression MAYOR expression .)
+    HACER           reduce using rule 38 (expression -> expression MAYOR expression .)
+    PAREN_DER       reduce using rule 38 (expression -> expression MAYOR expression .)
+    HASTA           reduce using rule 38 (expression -> expression MAYOR expression .)
+    COMA            reduce using rule 38 (expression -> expression MAYOR expression .)
+    PASO            reduce using rule 38 (expression -> expression MAYOR expression .)
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+
+  ! MAS             [ reduce using rule 38 (expression -> expression MAYOR expression .) ]
+  ! MENOS           [ reduce using rule 38 (expression -> expression MAYOR expression .) ]
+  ! POR             [ reduce using rule 38 (expression -> expression MAYOR expression .) ]
+  ! DIV             [ reduce using rule 38 (expression -> expression MAYOR expression .) ]
+  ! MAYOR           [ shift and go to state 52 ]
+  ! MENOR           [ shift and go to state 53 ]
+  ! MAYOR_IGUAL     [ shift and go to state 54 ]
+  ! MENOR_IGUAL     [ shift and go to state 55 ]
+  ! IGUAL_IGUAL     [ shift and go to state 56 ]
+  ! DISTINTO        [ shift and go to state 57 ]
+
+
+state 70
+
+    (39) expression -> expression MENOR expression .
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    MAYOR           reduce using rule 39 (expression -> expression MENOR expression .)
+    MENOR           reduce using rule 39 (expression -> expression MENOR expression .)
+    MAYOR_IGUAL     reduce using rule 39 (expression -> expression MENOR expression .)
+    MENOR_IGUAL     reduce using rule 39 (expression -> expression MENOR expression .)
+    IGUAL_IGUAL     reduce using rule 39 (expression -> expression MENOR expression .)
+    DISTINTO        reduce using rule 39 (expression -> expression MENOR expression .)
+    FIN             reduce using rule 39 (expression -> expression MENOR expression .)
+    ID              reduce using rule 39 (expression -> expression MENOR expression .)
+    MOSTRAR         reduce using rule 39 (expression -> expression MENOR expression .)
+    LEER            reduce using rule 39 (expression -> expression MENOR expression .)
+    SI              reduce using rule 39 (expression -> expression MENOR expression .)
+    MIENTRAS        reduce using rule 39 (expression -> expression MENOR expression .)
+    PARA            reduce using rule 39 (expression -> expression MENOR expression .)
+    FUNCION         reduce using rule 39 (expression -> expression MENOR expression .)
+    RETORNAR        reduce using rule 39 (expression -> expression MENOR expression .)
+    LLAMAR          reduce using rule 39 (expression -> expression MENOR expression .)
+    TIPO_ENTERO     reduce using rule 39 (expression -> expression MENOR expression .)
+    TIPO_DECIMAL    reduce using rule 39 (expression -> expression MENOR expression .)
+    TIPO_TEXTO      reduce using rule 39 (expression -> expression MENOR expression .)
+    SINO            reduce using rule 39 (expression -> expression MENOR expression .)
+    ENTONCES        reduce using rule 39 (expression -> expression MENOR expression .)
+    HACER           reduce using rule 39 (expression -> expression MENOR expression .)
+    PAREN_DER       reduce using rule 39 (expression -> expression MENOR expression .)
+    HASTA           reduce using rule 39 (expression -> expression MENOR expression .)
+    COMA            reduce using rule 39 (expression -> expression MENOR expression .)
+    PASO            reduce using rule 39 (expression -> expression MENOR expression .)
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+
+  ! MAS             [ reduce using rule 39 (expression -> expression MENOR expression .) ]
+  ! MENOS           [ reduce using rule 39 (expression -> expression MENOR expression .) ]
+  ! POR             [ reduce using rule 39 (expression -> expression MENOR expression .) ]
+  ! DIV             [ reduce using rule 39 (expression -> expression MENOR expression .) ]
+  ! MAYOR           [ shift and go to state 52 ]
+  ! MENOR           [ shift and go to state 53 ]
+  ! MAYOR_IGUAL     [ shift and go to state 54 ]
+  ! MENOR_IGUAL     [ shift and go to state 55 ]
+  ! IGUAL_IGUAL     [ shift and go to state 56 ]
+  ! DISTINTO        [ shift and go to state 57 ]
+
+
+state 71
+
+    (40) expression -> expression MAYOR_IGUAL expression .
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    MAYOR           reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    MENOR           reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    MAYOR_IGUAL     reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    MENOR_IGUAL     reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    IGUAL_IGUAL     reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    DISTINTO        reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    FIN             reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    ID              reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    MOSTRAR         reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    LEER            reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    SI              reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    MIENTRAS        reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    PARA            reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    FUNCION         reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    RETORNAR        reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    LLAMAR          reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    TIPO_ENTERO     reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    TIPO_DECIMAL    reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    TIPO_TEXTO      reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    SINO            reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    ENTONCES        reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    HACER           reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    PAREN_DER       reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    HASTA           reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    COMA            reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    PASO            reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .)
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+
+  ! MAS             [ reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .) ]
+  ! MENOS           [ reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .) ]
+  ! POR             [ reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .) ]
+  ! DIV             [ reduce using rule 40 (expression -> expression MAYOR_IGUAL expression .) ]
+  ! MAYOR           [ shift and go to state 52 ]
+  ! MENOR           [ shift and go to state 53 ]
+  ! MAYOR_IGUAL     [ shift and go to state 54 ]
+  ! MENOR_IGUAL     [ shift and go to state 55 ]
+  ! IGUAL_IGUAL     [ shift and go to state 56 ]
+  ! DISTINTO        [ shift and go to state 57 ]
+
+
+state 72
+
+    (41) expression -> expression MENOR_IGUAL expression .
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    MAYOR           reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    MENOR           reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    MAYOR_IGUAL     reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    MENOR_IGUAL     reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    IGUAL_IGUAL     reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    DISTINTO        reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    FIN             reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    ID              reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    MOSTRAR         reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    LEER            reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    SI              reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    MIENTRAS        reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    PARA            reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    FUNCION         reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    RETORNAR        reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    LLAMAR          reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    TIPO_ENTERO     reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    TIPO_DECIMAL    reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    TIPO_TEXTO      reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    SINO            reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    ENTONCES        reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    HACER           reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    PAREN_DER       reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    HASTA           reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    COMA            reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    PASO            reduce using rule 41 (expression -> expression MENOR_IGUAL expression .)
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+
+  ! MAS             [ reduce using rule 41 (expression -> expression MENOR_IGUAL expression .) ]
+  ! MENOS           [ reduce using rule 41 (expression -> expression MENOR_IGUAL expression .) ]
+  ! POR             [ reduce using rule 41 (expression -> expression MENOR_IGUAL expression .) ]
+  ! DIV             [ reduce using rule 41 (expression -> expression MENOR_IGUAL expression .) ]
+  ! MAYOR           [ shift and go to state 52 ]
+  ! MENOR           [ shift and go to state 53 ]
+  ! MAYOR_IGUAL     [ shift and go to state 54 ]
+  ! MENOR_IGUAL     [ shift and go to state 55 ]
+  ! IGUAL_IGUAL     [ shift and go to state 56 ]
+  ! DISTINTO        [ shift and go to state 57 ]
+
+
+state 73
+
+    (42) expression -> expression IGUAL_IGUAL expression .
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    MAYOR           reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    MENOR           reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    MAYOR_IGUAL     reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    MENOR_IGUAL     reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    IGUAL_IGUAL     reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    DISTINTO        reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    FIN             reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    ID              reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    MOSTRAR         reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    LEER            reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    SI              reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    MIENTRAS        reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    PARA            reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    FUNCION         reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    RETORNAR        reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    LLAMAR          reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    TIPO_ENTERO     reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    TIPO_DECIMAL    reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    TIPO_TEXTO      reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    SINO            reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    ENTONCES        reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    HACER           reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    PAREN_DER       reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    HASTA           reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    COMA            reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    PASO            reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .)
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+
+  ! MAS             [ reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .) ]
+  ! MENOS           [ reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .) ]
+  ! POR             [ reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .) ]
+  ! DIV             [ reduce using rule 42 (expression -> expression IGUAL_IGUAL expression .) ]
+  ! MAYOR           [ shift and go to state 52 ]
+  ! MENOR           [ shift and go to state 53 ]
+  ! MAYOR_IGUAL     [ shift and go to state 54 ]
+  ! MENOR_IGUAL     [ shift and go to state 55 ]
+  ! IGUAL_IGUAL     [ shift and go to state 56 ]
+  ! DISTINTO        [ shift and go to state 57 ]
+
+
+state 74
+
+    (43) expression -> expression DISTINTO expression .
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    MAYOR           reduce using rule 43 (expression -> expression DISTINTO expression .)
+    MENOR           reduce using rule 43 (expression -> expression DISTINTO expression .)
+    MAYOR_IGUAL     reduce using rule 43 (expression -> expression DISTINTO expression .)
+    MENOR_IGUAL     reduce using rule 43 (expression -> expression DISTINTO expression .)
+    IGUAL_IGUAL     reduce using rule 43 (expression -> expression DISTINTO expression .)
+    DISTINTO        reduce using rule 43 (expression -> expression DISTINTO expression .)
+    FIN             reduce using rule 43 (expression -> expression DISTINTO expression .)
+    ID              reduce using rule 43 (expression -> expression DISTINTO expression .)
+    MOSTRAR         reduce using rule 43 (expression -> expression DISTINTO expression .)
+    LEER            reduce using rule 43 (expression -> expression DISTINTO expression .)
+    SI              reduce using rule 43 (expression -> expression DISTINTO expression .)
+    MIENTRAS        reduce using rule 43 (expression -> expression DISTINTO expression .)
+    PARA            reduce using rule 43 (expression -> expression DISTINTO expression .)
+    FUNCION         reduce using rule 43 (expression -> expression DISTINTO expression .)
+    RETORNAR        reduce using rule 43 (expression -> expression DISTINTO expression .)
+    LLAMAR          reduce using rule 43 (expression -> expression DISTINTO expression .)
+    TIPO_ENTERO     reduce using rule 43 (expression -> expression DISTINTO expression .)
+    TIPO_DECIMAL    reduce using rule 43 (expression -> expression DISTINTO expression .)
+    TIPO_TEXTO      reduce using rule 43 (expression -> expression DISTINTO expression .)
+    SINO            reduce using rule 43 (expression -> expression DISTINTO expression .)
+    ENTONCES        reduce using rule 43 (expression -> expression DISTINTO expression .)
+    HACER           reduce using rule 43 (expression -> expression DISTINTO expression .)
+    PAREN_DER       reduce using rule 43 (expression -> expression DISTINTO expression .)
+    HASTA           reduce using rule 43 (expression -> expression DISTINTO expression .)
+    COMA            reduce using rule 43 (expression -> expression DISTINTO expression .)
+    PASO            reduce using rule 43 (expression -> expression DISTINTO expression .)
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+
+  ! MAS             [ reduce using rule 43 (expression -> expression DISTINTO expression .) ]
+  ! MENOS           [ reduce using rule 43 (expression -> expression DISTINTO expression .) ]
+  ! POR             [ reduce using rule 43 (expression -> expression DISTINTO expression .) ]
+  ! DIV             [ reduce using rule 43 (expression -> expression DISTINTO expression .) ]
+  ! MAYOR           [ shift and go to state 52 ]
+  ! MENOR           [ shift and go to state 53 ]
+  ! MAYOR_IGUAL     [ shift and go to state 54 ]
+  ! MENOR_IGUAL     [ shift and go to state 55 ]
+  ! IGUAL_IGUAL     [ shift and go to state 56 ]
+  ! DISTINTO        [ shift and go to state 57 ]
+
+
+state 75
+
+    (44) expression -> PAREN_IZQ expression PAREN_DER .
+
+    MAS             reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    MENOS           reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    POR             reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    DIV             reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    MAYOR           reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    MENOR           reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    MAYOR_IGUAL     reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    MENOR_IGUAL     reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    IGUAL_IGUAL     reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    DISTINTO        reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    FIN             reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    ID              reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    MOSTRAR         reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    LEER            reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    SI              reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    MIENTRAS        reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    PARA            reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    FUNCION         reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    RETORNAR        reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    LLAMAR          reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    TIPO_ENTERO     reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    TIPO_DECIMAL    reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    TIPO_TEXTO      reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    SINO            reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    ENTONCES        reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    HACER           reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    PAREN_DER       reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    HASTA           reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    COMA            reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+    PASO            reduce using rule 44 (expression -> PAREN_IZQ expression PAREN_DER .)
+
+
+state 76
+
+    (21) if_stmt -> SI expression ENTONCES instructions . FIN
+    (22) if_stmt -> SI expression ENTONCES instructions . SINO instructions FIN
+    (3) instructions -> instructions . instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignment
+    (6) instruction -> . print_stmt
+    (7) instruction -> . read_stmt
+    (8) instruction -> . if_stmt
+    (9) instruction -> . while_stmt
+    (10) instruction -> . for_stmt
+    (11) instruction -> . function_stmt
+    (12) instruction -> . return_stmt
+    (13) instruction -> . call_stmt
+    (14) declaration -> . type ID IGUAL expression
+    (18) assignment -> . ID IGUAL expression
+    (19) print_stmt -> . MOSTRAR expression
+    (20) read_stmt -> . LEER ID
+    (21) if_stmt -> . SI expression ENTONCES instructions FIN
+    (22) if_stmt -> . SI expression ENTONCES instructions SINO instructions FIN
+    (23) while_stmt -> . MIENTRAS expression HACER instructions FIN
+    (24) for_stmt -> . PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN
+    (25) function_stmt -> . FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN
+    (29) return_stmt -> . RETORNAR expression
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+    (15) type -> . TIPO_ENTERO
+    (16) type -> . TIPO_DECIMAL
+    (17) type -> . TIPO_TEXTO
+
+    FIN             shift and go to state 85
+    SINO            shift and go to state 86
+    ID              shift and go to state 16
+    MOSTRAR         shift and go to state 17
+    LEER            shift and go to state 18
+    SI              shift and go to state 19
+    MIENTRAS        shift and go to state 20
+    PARA            shift and go to state 21
+    FUNCION         shift and go to state 22
+    RETORNAR        shift and go to state 23
+    LLAMAR          shift and go to state 24
+    TIPO_ENTERO     shift and go to state 25
+    TIPO_DECIMAL    shift and go to state 26
+    TIPO_TEXTO      shift and go to state 27
+
+    instruction                    shift and go to state 29
+    declaration                    shift and go to state 5
+    assignment                     shift and go to state 6
+    print_stmt                     shift and go to state 7
+    read_stmt                      shift and go to state 8
+    if_stmt                        shift and go to state 9
+    while_stmt                     shift and go to state 10
+    for_stmt                       shift and go to state 11
+    function_stmt                  shift and go to state 12
+    return_stmt                    shift and go to state 13
+    call_stmt                      shift and go to state 14
+    type                           shift and go to state 15
+
+state 77
+
+    (23) while_stmt -> MIENTRAS expression HACER instructions . FIN
+    (3) instructions -> instructions . instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignment
+    (6) instruction -> . print_stmt
+    (7) instruction -> . read_stmt
+    (8) instruction -> . if_stmt
+    (9) instruction -> . while_stmt
+    (10) instruction -> . for_stmt
+    (11) instruction -> . function_stmt
+    (12) instruction -> . return_stmt
+    (13) instruction -> . call_stmt
+    (14) declaration -> . type ID IGUAL expression
+    (18) assignment -> . ID IGUAL expression
+    (19) print_stmt -> . MOSTRAR expression
+    (20) read_stmt -> . LEER ID
+    (21) if_stmt -> . SI expression ENTONCES instructions FIN
+    (22) if_stmt -> . SI expression ENTONCES instructions SINO instructions FIN
+    (23) while_stmt -> . MIENTRAS expression HACER instructions FIN
+    (24) for_stmt -> . PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN
+    (25) function_stmt -> . FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN
+    (29) return_stmt -> . RETORNAR expression
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+    (15) type -> . TIPO_ENTERO
+    (16) type -> . TIPO_DECIMAL
+    (17) type -> . TIPO_TEXTO
+
+    FIN             shift and go to state 87
+    ID              shift and go to state 16
+    MOSTRAR         shift and go to state 17
+    LEER            shift and go to state 18
+    SI              shift and go to state 19
+    MIENTRAS        shift and go to state 20
+    PARA            shift and go to state 21
+    FUNCION         shift and go to state 22
+    RETORNAR        shift and go to state 23
+    LLAMAR          shift and go to state 24
+    TIPO_ENTERO     shift and go to state 25
+    TIPO_DECIMAL    shift and go to state 26
+    TIPO_TEXTO      shift and go to state 27
+
+    instruction                    shift and go to state 29
+    declaration                    shift and go to state 5
+    assignment                     shift and go to state 6
+    print_stmt                     shift and go to state 7
+    read_stmt                      shift and go to state 8
+    if_stmt                        shift and go to state 9
+    while_stmt                     shift and go to state 10
+    for_stmt                       shift and go to state 11
+    function_stmt                  shift and go to state 12
+    return_stmt                    shift and go to state 13
+    call_stmt                      shift and go to state 14
+    type                           shift and go to state 15
+
+state 78
+
+    (24) for_stmt -> PARA ID IGUAL expression . HASTA expression PASO expression HACER instructions FIN
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    HASTA           shift and go to state 88
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+    MAYOR           shift and go to state 52
+    MENOR           shift and go to state 53
+    MAYOR_IGUAL     shift and go to state 54
+    MENOR_IGUAL     shift and go to state 55
+    IGUAL_IGUAL     shift and go to state 56
+    DISTINTO        shift and go to state 57
+
+
+state 79
+
+    (26) params -> ID .
+
+    PAREN_DER       reduce using rule 26 (params -> ID .)
+    COMA            reduce using rule 26 (params -> ID .)
+
+
+state 80
+
+    (25) function_stmt -> FUNCION ID PAREN_IZQ params . PAREN_DER instructions FIN
+    (27) params -> params . COMA ID
+
+    PAREN_DER       shift and go to state 89
+    COMA            shift and go to state 90
+
+
+state 81
+
+    (28) params -> empty .
+
+    PAREN_DER       reduce using rule 28 (params -> empty .)
+    COMA            reduce using rule 28 (params -> empty .)
+
+
+state 82
+
+    (30) call_stmt -> LLAMAR ID PAREN_IZQ args . PAREN_DER
+    (32) args -> args . COMA expression
+
+    PAREN_DER       shift and go to state 91
+    COMA            shift and go to state 92
+
+
+state 83
+
+    (31) args -> expression .
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    PAREN_DER       reduce using rule 31 (args -> expression .)
+    COMA            reduce using rule 31 (args -> expression .)
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+    MAYOR           shift and go to state 52
+    MENOR           shift and go to state 53
+    MAYOR_IGUAL     shift and go to state 54
+    MENOR_IGUAL     shift and go to state 55
+    IGUAL_IGUAL     shift and go to state 56
+    DISTINTO        shift and go to state 57
+
+
+state 84
+
+    (33) args -> empty .
+
+    PAREN_DER       reduce using rule 33 (args -> empty .)
+    COMA            reduce using rule 33 (args -> empty .)
+
+
+state 85
+
+    (21) if_stmt -> SI expression ENTONCES instructions FIN .
+
+    FIN             reduce using rule 21 (if_stmt -> SI expression ENTONCES instructions FIN .)
+    ID              reduce using rule 21 (if_stmt -> SI expression ENTONCES instructions FIN .)
+    MOSTRAR         reduce using rule 21 (if_stmt -> SI expression ENTONCES instructions FIN .)
+    LEER            reduce using rule 21 (if_stmt -> SI expression ENTONCES instructions FIN .)
+    SI              reduce using rule 21 (if_stmt -> SI expression ENTONCES instructions FIN .)
+    MIENTRAS        reduce using rule 21 (if_stmt -> SI expression ENTONCES instructions FIN .)
+    PARA            reduce using rule 21 (if_stmt -> SI expression ENTONCES instructions FIN .)
+    FUNCION         reduce using rule 21 (if_stmt -> SI expression ENTONCES instructions FIN .)
+    RETORNAR        reduce using rule 21 (if_stmt -> SI expression ENTONCES instructions FIN .)
+    LLAMAR          reduce using rule 21 (if_stmt -> SI expression ENTONCES instructions FIN .)
+    TIPO_ENTERO     reduce using rule 21 (if_stmt -> SI expression ENTONCES instructions FIN .)
+    TIPO_DECIMAL    reduce using rule 21 (if_stmt -> SI expression ENTONCES instructions FIN .)
+    TIPO_TEXTO      reduce using rule 21 (if_stmt -> SI expression ENTONCES instructions FIN .)
+    SINO            reduce using rule 21 (if_stmt -> SI expression ENTONCES instructions FIN .)
+
+
+state 86
+
+    (22) if_stmt -> SI expression ENTONCES instructions SINO . instructions FIN
+    (2) instructions -> . instruction
+    (3) instructions -> . instructions instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignment
+    (6) instruction -> . print_stmt
+    (7) instruction -> . read_stmt
+    (8) instruction -> . if_stmt
+    (9) instruction -> . while_stmt
+    (10) instruction -> . for_stmt
+    (11) instruction -> . function_stmt
+    (12) instruction -> . return_stmt
+    (13) instruction -> . call_stmt
+    (14) declaration -> . type ID IGUAL expression
+    (18) assignment -> . ID IGUAL expression
+    (19) print_stmt -> . MOSTRAR expression
+    (20) read_stmt -> . LEER ID
+    (21) if_stmt -> . SI expression ENTONCES instructions FIN
+    (22) if_stmt -> . SI expression ENTONCES instructions SINO instructions FIN
+    (23) while_stmt -> . MIENTRAS expression HACER instructions FIN
+    (24) for_stmt -> . PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN
+    (25) function_stmt -> . FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN
+    (29) return_stmt -> . RETORNAR expression
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+    (15) type -> . TIPO_ENTERO
+    (16) type -> . TIPO_DECIMAL
+    (17) type -> . TIPO_TEXTO
+
+    ID              shift and go to state 16
+    MOSTRAR         shift and go to state 17
+    LEER            shift and go to state 18
+    SI              shift and go to state 19
+    MIENTRAS        shift and go to state 20
+    PARA            shift and go to state 21
+    FUNCION         shift and go to state 22
+    RETORNAR        shift and go to state 23
+    LLAMAR          shift and go to state 24
+    TIPO_ENTERO     shift and go to state 25
+    TIPO_DECIMAL    shift and go to state 26
+    TIPO_TEXTO      shift and go to state 27
+
+    instructions                   shift and go to state 93
+    instruction                    shift and go to state 4
+    declaration                    shift and go to state 5
+    assignment                     shift and go to state 6
+    print_stmt                     shift and go to state 7
+    read_stmt                      shift and go to state 8
+    if_stmt                        shift and go to state 9
+    while_stmt                     shift and go to state 10
+    for_stmt                       shift and go to state 11
+    function_stmt                  shift and go to state 12
+    return_stmt                    shift and go to state 13
+    call_stmt                      shift and go to state 14
+    type                           shift and go to state 15
+
+state 87
+
+    (23) while_stmt -> MIENTRAS expression HACER instructions FIN .
+
+    FIN             reduce using rule 23 (while_stmt -> MIENTRAS expression HACER instructions FIN .)
+    ID              reduce using rule 23 (while_stmt -> MIENTRAS expression HACER instructions FIN .)
+    MOSTRAR         reduce using rule 23 (while_stmt -> MIENTRAS expression HACER instructions FIN .)
+    LEER            reduce using rule 23 (while_stmt -> MIENTRAS expression HACER instructions FIN .)
+    SI              reduce using rule 23 (while_stmt -> MIENTRAS expression HACER instructions FIN .)
+    MIENTRAS        reduce using rule 23 (while_stmt -> MIENTRAS expression HACER instructions FIN .)
+    PARA            reduce using rule 23 (while_stmt -> MIENTRAS expression HACER instructions FIN .)
+    FUNCION         reduce using rule 23 (while_stmt -> MIENTRAS expression HACER instructions FIN .)
+    RETORNAR        reduce using rule 23 (while_stmt -> MIENTRAS expression HACER instructions FIN .)
+    LLAMAR          reduce using rule 23 (while_stmt -> MIENTRAS expression HACER instructions FIN .)
+    TIPO_ENTERO     reduce using rule 23 (while_stmt -> MIENTRAS expression HACER instructions FIN .)
+    TIPO_DECIMAL    reduce using rule 23 (while_stmt -> MIENTRAS expression HACER instructions FIN .)
+    TIPO_TEXTO      reduce using rule 23 (while_stmt -> MIENTRAS expression HACER instructions FIN .)
+    SINO            reduce using rule 23 (while_stmt -> MIENTRAS expression HACER instructions FIN .)
+
+
+state 88
+
+    (24) for_stmt -> PARA ID IGUAL expression HASTA . expression PASO expression HACER instructions FIN
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 94
+    call_stmt                      shift and go to state 38
+
+state 89
+
+    (25) function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER . instructions FIN
+    (2) instructions -> . instruction
+    (3) instructions -> . instructions instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignment
+    (6) instruction -> . print_stmt
+    (7) instruction -> . read_stmt
+    (8) instruction -> . if_stmt
+    (9) instruction -> . while_stmt
+    (10) instruction -> . for_stmt
+    (11) instruction -> . function_stmt
+    (12) instruction -> . return_stmt
+    (13) instruction -> . call_stmt
+    (14) declaration -> . type ID IGUAL expression
+    (18) assignment -> . ID IGUAL expression
+    (19) print_stmt -> . MOSTRAR expression
+    (20) read_stmt -> . LEER ID
+    (21) if_stmt -> . SI expression ENTONCES instructions FIN
+    (22) if_stmt -> . SI expression ENTONCES instructions SINO instructions FIN
+    (23) while_stmt -> . MIENTRAS expression HACER instructions FIN
+    (24) for_stmt -> . PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN
+    (25) function_stmt -> . FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN
+    (29) return_stmt -> . RETORNAR expression
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+    (15) type -> . TIPO_ENTERO
+    (16) type -> . TIPO_DECIMAL
+    (17) type -> . TIPO_TEXTO
+
+    ID              shift and go to state 16
+    MOSTRAR         shift and go to state 17
+    LEER            shift and go to state 18
+    SI              shift and go to state 19
+    MIENTRAS        shift and go to state 20
+    PARA            shift and go to state 21
+    FUNCION         shift and go to state 22
+    RETORNAR        shift and go to state 23
+    LLAMAR          shift and go to state 24
+    TIPO_ENTERO     shift and go to state 25
+    TIPO_DECIMAL    shift and go to state 26
+    TIPO_TEXTO      shift and go to state 27
+
+    instructions                   shift and go to state 95
+    instruction                    shift and go to state 4
+    declaration                    shift and go to state 5
+    assignment                     shift and go to state 6
+    print_stmt                     shift and go to state 7
+    read_stmt                      shift and go to state 8
+    if_stmt                        shift and go to state 9
+    while_stmt                     shift and go to state 10
+    for_stmt                       shift and go to state 11
+    function_stmt                  shift and go to state 12
+    return_stmt                    shift and go to state 13
+    call_stmt                      shift and go to state 14
+    type                           shift and go to state 15
+
+state 90
+
+    (27) params -> params COMA . ID
+
+    ID              shift and go to state 96
+
+
+state 91
+
+    (30) call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .
+
+    FIN             reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    ID              reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    MOSTRAR         reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    LEER            reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    SI              reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    MIENTRAS        reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    PARA            reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    FUNCION         reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    RETORNAR        reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    LLAMAR          reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    TIPO_ENTERO     reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    TIPO_DECIMAL    reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    TIPO_TEXTO      reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    MAS             reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    MENOS           reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    POR             reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    DIV             reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    MAYOR           reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    MENOR           reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    MAYOR_IGUAL     reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    MENOR_IGUAL     reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    IGUAL_IGUAL     reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    DISTINTO        reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    SINO            reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    ENTONCES        reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    HACER           reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    PAREN_DER       reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    HASTA           reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    COMA            reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+    PASO            reduce using rule 30 (call_stmt -> LLAMAR ID PAREN_IZQ args PAREN_DER .)
+
+
+state 92
+
+    (32) args -> args COMA . expression
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 97
+    call_stmt                      shift and go to state 38
+
+state 93
+
+    (22) if_stmt -> SI expression ENTONCES instructions SINO instructions . FIN
+    (3) instructions -> instructions . instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignment
+    (6) instruction -> . print_stmt
+    (7) instruction -> . read_stmt
+    (8) instruction -> . if_stmt
+    (9) instruction -> . while_stmt
+    (10) instruction -> . for_stmt
+    (11) instruction -> . function_stmt
+    (12) instruction -> . return_stmt
+    (13) instruction -> . call_stmt
+    (14) declaration -> . type ID IGUAL expression
+    (18) assignment -> . ID IGUAL expression
+    (19) print_stmt -> . MOSTRAR expression
+    (20) read_stmt -> . LEER ID
+    (21) if_stmt -> . SI expression ENTONCES instructions FIN
+    (22) if_stmt -> . SI expression ENTONCES instructions SINO instructions FIN
+    (23) while_stmt -> . MIENTRAS expression HACER instructions FIN
+    (24) for_stmt -> . PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN
+    (25) function_stmt -> . FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN
+    (29) return_stmt -> . RETORNAR expression
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+    (15) type -> . TIPO_ENTERO
+    (16) type -> . TIPO_DECIMAL
+    (17) type -> . TIPO_TEXTO
+
+    FIN             shift and go to state 98
+    ID              shift and go to state 16
+    MOSTRAR         shift and go to state 17
+    LEER            shift and go to state 18
+    SI              shift and go to state 19
+    MIENTRAS        shift and go to state 20
+    PARA            shift and go to state 21
+    FUNCION         shift and go to state 22
+    RETORNAR        shift and go to state 23
+    LLAMAR          shift and go to state 24
+    TIPO_ENTERO     shift and go to state 25
+    TIPO_DECIMAL    shift and go to state 26
+    TIPO_TEXTO      shift and go to state 27
+
+    instruction                    shift and go to state 29
+    declaration                    shift and go to state 5
+    assignment                     shift and go to state 6
+    print_stmt                     shift and go to state 7
+    read_stmt                      shift and go to state 8
+    if_stmt                        shift and go to state 9
+    while_stmt                     shift and go to state 10
+    for_stmt                       shift and go to state 11
+    function_stmt                  shift and go to state 12
+    return_stmt                    shift and go to state 13
+    call_stmt                      shift and go to state 14
+    type                           shift and go to state 15
+
+state 94
+
+    (24) for_stmt -> PARA ID IGUAL expression HASTA expression . PASO expression HACER instructions FIN
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    PASO            shift and go to state 99
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+    MAYOR           shift and go to state 52
+    MENOR           shift and go to state 53
+    MAYOR_IGUAL     shift and go to state 54
+    MENOR_IGUAL     shift and go to state 55
+    IGUAL_IGUAL     shift and go to state 56
+    DISTINTO        shift and go to state 57
+
+
+state 95
+
+    (25) function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions . FIN
+    (3) instructions -> instructions . instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignment
+    (6) instruction -> . print_stmt
+    (7) instruction -> . read_stmt
+    (8) instruction -> . if_stmt
+    (9) instruction -> . while_stmt
+    (10) instruction -> . for_stmt
+    (11) instruction -> . function_stmt
+    (12) instruction -> . return_stmt
+    (13) instruction -> . call_stmt
+    (14) declaration -> . type ID IGUAL expression
+    (18) assignment -> . ID IGUAL expression
+    (19) print_stmt -> . MOSTRAR expression
+    (20) read_stmt -> . LEER ID
+    (21) if_stmt -> . SI expression ENTONCES instructions FIN
+    (22) if_stmt -> . SI expression ENTONCES instructions SINO instructions FIN
+    (23) while_stmt -> . MIENTRAS expression HACER instructions FIN
+    (24) for_stmt -> . PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN
+    (25) function_stmt -> . FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN
+    (29) return_stmt -> . RETORNAR expression
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+    (15) type -> . TIPO_ENTERO
+    (16) type -> . TIPO_DECIMAL
+    (17) type -> . TIPO_TEXTO
+
+    FIN             shift and go to state 100
+    ID              shift and go to state 16
+    MOSTRAR         shift and go to state 17
+    LEER            shift and go to state 18
+    SI              shift and go to state 19
+    MIENTRAS        shift and go to state 20
+    PARA            shift and go to state 21
+    FUNCION         shift and go to state 22
+    RETORNAR        shift and go to state 23
+    LLAMAR          shift and go to state 24
+    TIPO_ENTERO     shift and go to state 25
+    TIPO_DECIMAL    shift and go to state 26
+    TIPO_TEXTO      shift and go to state 27
+
+    instruction                    shift and go to state 29
+    declaration                    shift and go to state 5
+    assignment                     shift and go to state 6
+    print_stmt                     shift and go to state 7
+    read_stmt                      shift and go to state 8
+    if_stmt                        shift and go to state 9
+    while_stmt                     shift and go to state 10
+    for_stmt                       shift and go to state 11
+    function_stmt                  shift and go to state 12
+    return_stmt                    shift and go to state 13
+    call_stmt                      shift and go to state 14
+    type                           shift and go to state 15
+
+state 96
+
+    (27) params -> params COMA ID .
+
+    PAREN_DER       reduce using rule 27 (params -> params COMA ID .)
+    COMA            reduce using rule 27 (params -> params COMA ID .)
+
+
+state 97
+
+    (32) args -> args COMA expression .
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    PAREN_DER       reduce using rule 32 (args -> args COMA expression .)
+    COMA            reduce using rule 32 (args -> args COMA expression .)
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+    MAYOR           shift and go to state 52
+    MENOR           shift and go to state 53
+    MAYOR_IGUAL     shift and go to state 54
+    MENOR_IGUAL     shift and go to state 55
+    IGUAL_IGUAL     shift and go to state 56
+    DISTINTO        shift and go to state 57
+
+
+state 98
+
+    (22) if_stmt -> SI expression ENTONCES instructions SINO instructions FIN .
+
+    FIN             reduce using rule 22 (if_stmt -> SI expression ENTONCES instructions SINO instructions FIN .)
+    ID              reduce using rule 22 (if_stmt -> SI expression ENTONCES instructions SINO instructions FIN .)
+    MOSTRAR         reduce using rule 22 (if_stmt -> SI expression ENTONCES instructions SINO instructions FIN .)
+    LEER            reduce using rule 22 (if_stmt -> SI expression ENTONCES instructions SINO instructions FIN .)
+    SI              reduce using rule 22 (if_stmt -> SI expression ENTONCES instructions SINO instructions FIN .)
+    MIENTRAS        reduce using rule 22 (if_stmt -> SI expression ENTONCES instructions SINO instructions FIN .)
+    PARA            reduce using rule 22 (if_stmt -> SI expression ENTONCES instructions SINO instructions FIN .)
+    FUNCION         reduce using rule 22 (if_stmt -> SI expression ENTONCES instructions SINO instructions FIN .)
+    RETORNAR        reduce using rule 22 (if_stmt -> SI expression ENTONCES instructions SINO instructions FIN .)
+    LLAMAR          reduce using rule 22 (if_stmt -> SI expression ENTONCES instructions SINO instructions FIN .)
+    TIPO_ENTERO     reduce using rule 22 (if_stmt -> SI expression ENTONCES instructions SINO instructions FIN .)
+    TIPO_DECIMAL    reduce using rule 22 (if_stmt -> SI expression ENTONCES instructions SINO instructions FIN .)
+    TIPO_TEXTO      reduce using rule 22 (if_stmt -> SI expression ENTONCES instructions SINO instructions FIN .)
+    SINO            reduce using rule 22 (if_stmt -> SI expression ENTONCES instructions SINO instructions FIN .)
+
+
+state 99
+
+    (24) for_stmt -> PARA ID IGUAL expression HASTA expression PASO . expression HACER instructions FIN
+    (34) expression -> . expression MAS expression
+    (35) expression -> . expression MENOS expression
+    (36) expression -> . expression POR expression
+    (37) expression -> . expression DIV expression
+    (38) expression -> . expression MAYOR expression
+    (39) expression -> . expression MENOR expression
+    (40) expression -> . expression MAYOR_IGUAL expression
+    (41) expression -> . expression MENOR_IGUAL expression
+    (42) expression -> . expression IGUAL_IGUAL expression
+    (43) expression -> . expression DISTINTO expression
+    (44) expression -> . PAREN_IZQ expression PAREN_DER
+    (45) expression -> . NUM_ENTERO
+    (46) expression -> . NUM_DECIMAL
+    (47) expression -> . CADENA
+    (48) expression -> . ID
+    (49) expression -> . call_stmt
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+
+    PAREN_IZQ       shift and go to state 33
+    NUM_ENTERO      shift and go to state 34
+    NUM_DECIMAL     shift and go to state 35
+    CADENA          shift and go to state 36
+    ID              shift and go to state 37
+    LLAMAR          shift and go to state 24
+
+    expression                     shift and go to state 101
+    call_stmt                      shift and go to state 38
+
+state 100
+
+    (25) function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN .
+
+    FIN             reduce using rule 25 (function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN .)
+    ID              reduce using rule 25 (function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN .)
+    MOSTRAR         reduce using rule 25 (function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN .)
+    LEER            reduce using rule 25 (function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN .)
+    SI              reduce using rule 25 (function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN .)
+    MIENTRAS        reduce using rule 25 (function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN .)
+    PARA            reduce using rule 25 (function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN .)
+    FUNCION         reduce using rule 25 (function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN .)
+    RETORNAR        reduce using rule 25 (function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN .)
+    LLAMAR          reduce using rule 25 (function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN .)
+    TIPO_ENTERO     reduce using rule 25 (function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN .)
+    TIPO_DECIMAL    reduce using rule 25 (function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN .)
+    TIPO_TEXTO      reduce using rule 25 (function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN .)
+    SINO            reduce using rule 25 (function_stmt -> FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN .)
+
+
+state 101
+
+    (24) for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression . HACER instructions FIN
+    (34) expression -> expression . MAS expression
+    (35) expression -> expression . MENOS expression
+    (36) expression -> expression . POR expression
+    (37) expression -> expression . DIV expression
+    (38) expression -> expression . MAYOR expression
+    (39) expression -> expression . MENOR expression
+    (40) expression -> expression . MAYOR_IGUAL expression
+    (41) expression -> expression . MENOR_IGUAL expression
+    (42) expression -> expression . IGUAL_IGUAL expression
+    (43) expression -> expression . DISTINTO expression
+
+    HACER           shift and go to state 102
+    MAS             shift and go to state 48
+    MENOS           shift and go to state 49
+    POR             shift and go to state 50
+    DIV             shift and go to state 51
+    MAYOR           shift and go to state 52
+    MENOR           shift and go to state 53
+    MAYOR_IGUAL     shift and go to state 54
+    MENOR_IGUAL     shift and go to state 55
+    IGUAL_IGUAL     shift and go to state 56
+    DISTINTO        shift and go to state 57
+
+
+state 102
+
+    (24) for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER . instructions FIN
+    (2) instructions -> . instruction
+    (3) instructions -> . instructions instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignment
+    (6) instruction -> . print_stmt
+    (7) instruction -> . read_stmt
+    (8) instruction -> . if_stmt
+    (9) instruction -> . while_stmt
+    (10) instruction -> . for_stmt
+    (11) instruction -> . function_stmt
+    (12) instruction -> . return_stmt
+    (13) instruction -> . call_stmt
+    (14) declaration -> . type ID IGUAL expression
+    (18) assignment -> . ID IGUAL expression
+    (19) print_stmt -> . MOSTRAR expression
+    (20) read_stmt -> . LEER ID
+    (21) if_stmt -> . SI expression ENTONCES instructions FIN
+    (22) if_stmt -> . SI expression ENTONCES instructions SINO instructions FIN
+    (23) while_stmt -> . MIENTRAS expression HACER instructions FIN
+    (24) for_stmt -> . PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN
+    (25) function_stmt -> . FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN
+    (29) return_stmt -> . RETORNAR expression
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+    (15) type -> . TIPO_ENTERO
+    (16) type -> . TIPO_DECIMAL
+    (17) type -> . TIPO_TEXTO
+
+    ID              shift and go to state 16
+    MOSTRAR         shift and go to state 17
+    LEER            shift and go to state 18
+    SI              shift and go to state 19
+    MIENTRAS        shift and go to state 20
+    PARA            shift and go to state 21
+    FUNCION         shift and go to state 22
+    RETORNAR        shift and go to state 23
+    LLAMAR          shift and go to state 24
+    TIPO_ENTERO     shift and go to state 25
+    TIPO_DECIMAL    shift and go to state 26
+    TIPO_TEXTO      shift and go to state 27
+
+    instructions                   shift and go to state 103
+    instruction                    shift and go to state 4
+    declaration                    shift and go to state 5
+    assignment                     shift and go to state 6
+    print_stmt                     shift and go to state 7
+    read_stmt                      shift and go to state 8
+    if_stmt                        shift and go to state 9
+    while_stmt                     shift and go to state 10
+    for_stmt                       shift and go to state 11
+    function_stmt                  shift and go to state 12
+    return_stmt                    shift and go to state 13
+    call_stmt                      shift and go to state 14
+    type                           shift and go to state 15
+
+state 103
+
+    (24) for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions . FIN
+    (3) instructions -> instructions . instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignment
+    (6) instruction -> . print_stmt
+    (7) instruction -> . read_stmt
+    (8) instruction -> . if_stmt
+    (9) instruction -> . while_stmt
+    (10) instruction -> . for_stmt
+    (11) instruction -> . function_stmt
+    (12) instruction -> . return_stmt
+    (13) instruction -> . call_stmt
+    (14) declaration -> . type ID IGUAL expression
+    (18) assignment -> . ID IGUAL expression
+    (19) print_stmt -> . MOSTRAR expression
+    (20) read_stmt -> . LEER ID
+    (21) if_stmt -> . SI expression ENTONCES instructions FIN
+    (22) if_stmt -> . SI expression ENTONCES instructions SINO instructions FIN
+    (23) while_stmt -> . MIENTRAS expression HACER instructions FIN
+    (24) for_stmt -> . PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN
+    (25) function_stmt -> . FUNCION ID PAREN_IZQ params PAREN_DER instructions FIN
+    (29) return_stmt -> . RETORNAR expression
+    (30) call_stmt -> . LLAMAR ID PAREN_IZQ args PAREN_DER
+    (15) type -> . TIPO_ENTERO
+    (16) type -> . TIPO_DECIMAL
+    (17) type -> . TIPO_TEXTO
+
+    FIN             shift and go to state 104
+    ID              shift and go to state 16
+    MOSTRAR         shift and go to state 17
+    LEER            shift and go to state 18
+    SI              shift and go to state 19
+    MIENTRAS        shift and go to state 20
+    PARA            shift and go to state 21
+    FUNCION         shift and go to state 22
+    RETORNAR        shift and go to state 23
+    LLAMAR          shift and go to state 24
+    TIPO_ENTERO     shift and go to state 25
+    TIPO_DECIMAL    shift and go to state 26
+    TIPO_TEXTO      shift and go to state 27
+
+    instruction                    shift and go to state 29
+    declaration                    shift and go to state 5
+    assignment                     shift and go to state 6
+    print_stmt                     shift and go to state 7
+    read_stmt                      shift and go to state 8
+    if_stmt                        shift and go to state 9
+    while_stmt                     shift and go to state 10
+    for_stmt                       shift and go to state 11
+    function_stmt                  shift and go to state 12
+    return_stmt                    shift and go to state 13
+    call_stmt                      shift and go to state 14
+    type                           shift and go to state 15
+
+state 104
+
+    (24) for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN .
+
+    FIN             reduce using rule 24 (for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN .)
+    ID              reduce using rule 24 (for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN .)
+    MOSTRAR         reduce using rule 24 (for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN .)
+    LEER            reduce using rule 24 (for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN .)
+    SI              reduce using rule 24 (for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN .)
+    MIENTRAS        reduce using rule 24 (for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN .)
+    PARA            reduce using rule 24 (for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN .)
+    FUNCION         reduce using rule 24 (for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN .)
+    RETORNAR        reduce using rule 24 (for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN .)
+    LLAMAR          reduce using rule 24 (for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN .)
+    TIPO_ENTERO     reduce using rule 24 (for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN .)
+    TIPO_DECIMAL    reduce using rule 24 (for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN .)
+    TIPO_TEXTO      reduce using rule 24 (for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN .)
+    SINO            reduce using rule 24 (for_stmt -> PARA ID IGUAL expression HASTA expression PASO expression HACER instructions FIN .)
+
