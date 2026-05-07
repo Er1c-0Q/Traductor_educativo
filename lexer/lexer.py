@@ -17,8 +17,6 @@ reserved = {
     'PARA': 'PARA',
     'HASTA': 'HASTA',
     'PASO': 'PASO',
-    'ROMPER': 'ROMPER',
-    'CONTINUAR': 'CONTINUAR',
     'FUNCION': 'FUNCION',
     'RETORNAR': 'RETORNAR',
     'LLAMAR': 'LLAMAR'
@@ -28,7 +26,7 @@ tokens = [
     'ID', 'NUM_ENTERO', 'NUM_DECIMAL', 'CADENA',
     'MAS', 'MENOS', 'POR', 'DIV',
     'MAYOR', 'MENOR', 'MAYOR_IGUAL', 'MENOR_IGUAL', 'IGUAL_IGUAL', 'DISTINTO',
-    'IGUAL', 'PAREN_IZQ', 'PAREN_DER', 'COMA'
+    'IGUAL', 'PAREN_IZQ', 'PAREN_DER', 'COMA', 'MODULO'
 ] + list(reserved.values())
 
 # Expresiones regulares para tokens simples
@@ -46,6 +44,7 @@ t_IGUAL = r'='
 t_PAREN_IZQ = r'\('
 t_PAREN_DER = r'\)'
 t_COMA = r','
+t_MODULO = r'%'
 
 def t_NUM_DECIMAL(t):
     r'\d+\.\d+'

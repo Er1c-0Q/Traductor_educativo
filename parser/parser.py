@@ -5,7 +5,7 @@ from parser.ast_nodes import *
 precedence = (
     ('left', 'MAYOR', 'MENOR', 'MAYOR_IGUAL', 'MENOR_IGUAL', 'IGUAL_IGUAL', 'DISTINTO'),
     ('left', 'MAS', 'MENOS'),
-    ('left', 'POR', 'DIV'),
+    ('left', 'POR', 'DIV', 'MODULO'),
 )
 
 def p_program(p):
@@ -152,5 +152,10 @@ def p_error(p):
         raise Exception(f"Error de sintaxis en '{p.value}', línea {p.lineno}")
     else:
         raise Exception("Error de sintaxis en EOF")
+    
+def p_expression_modulo(p):
+    '''expression : expression MODULO expression'''
+    p[0] = BinaryOpNode(p[1], '%', p[3])
+
 
 parser = yacc.yacc()
